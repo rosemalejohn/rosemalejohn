@@ -12,7 +12,6 @@ export const projects: Project[] = [
 			"Marketplace where Aussie families buy, sell, and pass on pre-loved kids' clothing.",
 		link: "https://app.shopmintie.com/",
 		stack: ["stripe", "stripeconnect", "ably", "aws"],
-		featured: true,
 	},
 	{
 		name: "RedThread",
@@ -20,7 +19,6 @@ export const projects: Project[] = [
 			"Turns listening to music from a solo habit into a shared moment.",
 		link: "https://apps.apple.com/ph/app/redthread/id6762317751",
 		stack: ["laravel", "filament", "livekit", "onesignal", "musickit", "aws"],
-		featured: true,
 	},
 	{
 		name: "TieBreak",
@@ -28,7 +26,6 @@ export const projects: Project[] = [
 			"Finds local tennis partners and organises singles or doubles matches.",
 		link: "https://apps.apple.com/ph/app/tiebreak/id6763960355",
 		stack: ["laravel", "filament", "googleapis", "posthog", "aws"],
-		featured: true,
 	},
 	{
 		name: "WeCollect",
@@ -44,7 +41,6 @@ export const projects: Project[] = [
 			"stripe",
 			"aws",
 		],
-		featured: true,
 	},
 	{
 		name: "Valued Business",
@@ -61,7 +57,6 @@ export const projects: Project[] = [
 			"ably",
 			"aws",
 		],
-		featured: true,
 	},
 	{
 		name: "Move With Us",
@@ -69,7 +64,6 @@ export const projects: Project[] = [
 			"Women's fitness app pairing science-based workouts with custom nutrition.",
 		link: "https://apps.apple.com/ph/app/move-with-us/id1523442465",
 		stack: ["vue", "nuxt", "laravel", "aws"],
-		featured: true,
 	},
 	{
 		name: "F45 Training",
@@ -122,9 +116,24 @@ export const projects: Project[] = [
 	},
 ];
 
-export const featuredProjects: Project[] = projects.filter(
-	(project) => project.featured,
-);
+/**
+ * The homepage's projects, in display order. Names must match `projects`; a
+ * name that doesn't resolve fails loudly rather than leaving a gap.
+ */
+const featuredNames = [
+	"Mintie",
+	"RedThread",
+	"TieBreak",
+	"Mustard",
+	"Valued Business",
+	"Move With Us",
+];
+
+export const featuredProjects: Project[] = featuredNames.map((name) => {
+	const project = projects.find((item) => item.name === name);
+	if (!project) throw new Error(`Featured project not found: ${name}`);
+	return project;
+});
 
 /** Call-to-action label for a project's public link. */
 export function linkLabel(link: string): string {
