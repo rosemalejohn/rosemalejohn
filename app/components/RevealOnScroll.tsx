@@ -27,7 +27,8 @@ const STAGGER_MS = 80;
 
 /**
  * Runs before first paint (inlined in <head>): marks <html> so revealable
- * elements start hidden. Skipped for reduced motion or without
+ * elements start hidden. RevealOnScroll re-applies it after mount in case a
+ * hydration failure re-rendered <html>. Skipped for reduced motion or without
  * IntersectionObserver, and never runs without JavaScript, so in all those
  * cases content is simply visible.
  */
@@ -43,7 +44,17 @@ export function RevealOnScroll() {
 	// biome-ignore lint/correctness/useExhaustiveDependencies: pathname is the trigger — each navigation renders new elements to observe.
 	useEffect(() => {
 		const root = document.documentElement;
-		if (!root.classList.contains("reveal-ready")) return;
+		// The boot script sets this before paint, but React can wipe it: if
+		// hydration fails (Cloudflare's email obfuscation rewrites the email in
+		// the HTML, so the text no longer matches), React re-renders the whole
+		// document and <html> loses the class. Re-apply it on the same terms.
+		if (!root.classList.contains("reveal-ready")) {
+			const motionAllowed =
+				typeof window.matchMedia === "function" &&
+				window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+			if (!motionAllowed || !("IntersectionObserver" in window)) return;
+			root.classList.add("reveal-ready");
+		}
 
 		const pending = Array.from(
 			document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR),
