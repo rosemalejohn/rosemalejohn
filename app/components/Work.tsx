@@ -96,7 +96,7 @@ const works: Role[] = [
 	},
 	{
 		company: "Bywave Philippines, Inc.",
-		role: "Junior Full Stack Web Developer",
+		role: "Full Stack Web Developer",
 		location: "Davao, Philippines",
 		from: "Sep 2016",
 		to: "Jan 2018",
