@@ -18,7 +18,15 @@ export const projects: Project[] = [
 		description:
 			"Renovation planner that keeps the budget, tasks, trades and files in one place.",
 		link: "https://apps.apple.com/ph/app/happy-reno/id6807767014",
-		stack: ["laravel", "php", "filament", "openrouter", "k6", "claudecode"],
+		stack: [
+			"laravel",
+			"php",
+			"filament",
+			"iap",
+			"openrouter",
+			"k6",
+			"claudecode",
+		],
 	},
 	{
 		name: "RedThread",
@@ -30,7 +38,9 @@ export const projects: Project[] = [
 			"laravel",
 			"php",
 			"filament",
+			"iap",
 			"livekit",
+			"agora",
 			"onesignal",
 			"musickit",
 			"k6",
@@ -91,7 +101,16 @@ export const projects: Project[] = [
 		description:
 			"Women's fitness app pairing science-based workouts with custom nutrition.",
 		link: "https://apps.apple.com/ph/app/move-with-us/id1523442465",
-		stack: ["vue", "nuxt", "laravel", "php", "klaviyo", "cloudinary", "aws"],
+		stack: [
+			"vue",
+			"nuxt",
+			"laravel",
+			"php",
+			"iap",
+			"klaviyo",
+			"cloudinary",
+			"aws",
+		],
 	},
 	{
 		name: "F45 Training",
