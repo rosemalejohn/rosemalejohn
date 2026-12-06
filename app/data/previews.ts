@@ -75,8 +75,14 @@ export const projectPreviews: Record<string, ProjectPreview> = {
 		tint: "#1d2a5e",
 		screens: ["/work/f45-3.jpg", "/work/f45-1.jpg", "/work/f45-2.jpg"],
 	},
-	// The live homepage leads with suggestive photos; the mark stands in.
-	"Naughty Talk": { kind: "none", tint: "#c8363f" },
+	"Naughty Talk": {
+		kind: "web",
+		tint: "#c8363f",
+		url: "naughtytalk.com",
+		desktop: "/work/naughtytalk-web.jpg",
+		mobile: "/work/naughtytalk-mobile.jpg",
+		statusBar: "#242424",
+	},
 	Mustard: {
 		kind: "web",
 		tint: "#0a9fc2",
