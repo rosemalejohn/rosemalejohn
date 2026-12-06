@@ -170,6 +170,9 @@ test("toolkit includes the AI tooling panel", async ({ page }) => {
 	]) {
 		await expect(toolkit.getByText(group, { exact: true })).toBeVisible();
 	}
+	// Cards show two rows of tools; the rest sit behind "+N more".
+	const more = toolkit.getByRole("button", { name: /more AI tooling tools/ });
+	if (await more.isVisible()) await more.click();
 	for (const tool of [
 		"Claude Code",
 		"OpenAI Codex",
@@ -183,6 +186,26 @@ test("toolkit includes the AI tooling panel", async ({ page }) => {
 			toolkit.getByRole("button", { name: tool, exact: true }),
 		).toBeVisible();
 	}
+});
+
+test("toolkit cards cap at two rows and expand on demand", async ({ page }) => {
+	const toolkit = page.locator("#toolkit");
+	const card = toolkit.locator(".toolkit-row", { hasText: "Integrations" });
+	// Agora is the last Integrations tool, so it starts behind "+N more".
+	const agora = card.getByRole("button", { name: "Agora", exact: true });
+	const more = card.getByRole("button", { name: /more Integrations tools/ });
+	await expect(more).toBeVisible();
+	await expect(agora).toHaveCount(0);
+
+	await more.click();
+	await expect(agora).toBeVisible();
+	const less = card.getByRole("button", {
+		name: "Show fewer Integrations tools",
+	});
+	await less.click();
+	await expect(agora).toHaveCount(0);
+	// Focus returns to the pill that expands the list again.
+	await expect(more).toBeFocused();
 });
 
 test("toolkit tools reveal the projects that used them", async ({ page }) => {

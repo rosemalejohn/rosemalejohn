@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { projects } from "../data/projects";
 import { aiTools, type Layer, layerMeta, toolsByLayer } from "../data/stack";
 
@@ -44,6 +44,157 @@ function usageText(label: string, names: string[]): string {
 	}
 	const count = names.length === 1 ? "1 project" : `${names.length} projects`;
 	return `${label} shipped in ${count}: ${names.join(", ")}.`;
+}
+
+/** Matches the `gap` on .toolkit-chips. */
+const CHIP_GAP = 7;
+
+type Tool = { key: string; label: string };
+
+/**
+ * A card's tool pills, capped at two rows. The second row ends in a
+ * "+N more" pill; pressing it shows the rest and a "Show less" pill.
+ *
+ * How many fit depends on the card's width, so the pills are measured in the
+ * browser: `visible` is null while measuring, which renders every pill (and
+ * a stand-in "+N more" to size) so their rows can be read, then a layout
+ * effect sets the count before paint. A width change starts it again. The
+ * list is clipped to two rows while measuring, so nothing flashes.
+ */
+function ToolChips({
+	category,
+	tools,
+	selectedKey,
+	onToggle,
+}: {
+	category: string;
+	tools: Tool[];
+	selectedKey: string | null;
+	onToggle: (key: string) => void;
+}) {
+	const listRef = useRef<HTMLElement>(null);
+	const widthRef = useRef(0);
+	const focusAfter = useRef<"revealed" | "more" | null>(null);
+	const [expanded, setExpanded] = useState(false);
+	const [visible, setVisible] = useState<number | null>(null);
+
+	useEffect(() => {
+		const el = listRef.current;
+		if (!el || typeof ResizeObserver === "undefined") return;
+		const observer = new ResizeObserver(([entry]) => {
+			const width = Math.round(entry.contentRect.width);
+			if (width === widthRef.current) return;
+			widthRef.current = width;
+			setVisible(null);
+		});
+		observer.observe(el);
+		// Webfonts change pill widths; measure again once they're in.
+		document.fonts?.ready.then(() => setVisible(null));
+		return () => observer.disconnect();
+	}, []);
+
+	useLayoutEffect(() => {
+		if (visible !== null || expanded) return;
+		const el = listRef.current;
+		if (!el) return;
+		const chips = Array.from(el.querySelectorAll<HTMLElement>("[data-chip]"));
+		const more = el.querySelector<HTMLElement>("[data-more]");
+		const rows = [...new Set(chips.map((chip) => chip.offsetTop))].sort(
+			(a, b) => a - b,
+		);
+		if (rows.length <= 2 || !more) {
+			setVisible(chips.length);
+			return;
+		}
+		// Everything on the first two rows, then give back pills from the end
+		// of row two until the "+N more" pill fits beside them.
+		let count = chips.filter((chip) => chip.offsetTop <= rows[1]).length;
+		while (count > 0) {
+			const last = chips[count - 1];
+			const end = last.offsetLeft + last.offsetWidth + CHIP_GAP;
+			if (end + more.offsetWidth <= el.clientWidth) break;
+			count--;
+		}
+		setVisible(count);
+	});
+
+	useEffect(() => {
+		const el = listRef.current;
+		if (!el || !focusAfter.current) return;
+		const target =
+			focusAfter.current === "revealed"
+				? el.querySelectorAll<HTMLElement>("[data-chip]")[visible ?? 0]
+				: el.querySelector<HTMLElement>("[data-more]");
+		focusAfter.current = null;
+		target?.focus();
+	});
+
+	const measuring = visible === null && !expanded;
+	const shown = expanded || visible === null ? tools : tools.slice(0, visible);
+	const hidden = tools.length - (visible ?? tools.length);
+
+	return (
+		<dd
+			className="toolkit-chips"
+			ref={listRef}
+			data-measuring={measuring ? "" : undefined}
+		>
+			{shown.map((tool) => {
+				const pressed = tool.key === selectedKey;
+				const count = projectsUsing(tool.key).length;
+				return (
+					<button
+						type="button"
+						key={tool.key}
+						data-chip=""
+						aria-pressed={pressed}
+						onClick={() => onToggle(tool.key)}
+					>
+						{tool.label}
+						{count > 0 && (
+							<span className="toolkit-count" aria-hidden="true">
+								{count}
+							</span>
+						)}
+					</button>
+				);
+			})}
+			{measuring && (
+				<span className="toolkit-more" data-more="" aria-hidden="true">
+					+{tools.length} more
+				</span>
+			)}
+			{!measuring && !expanded && hidden > 0 && (
+				<button
+					type="button"
+					className="toolkit-more"
+					data-more=""
+					aria-expanded={false}
+					aria-label={`Show ${hidden} more ${category} tools`}
+					onClick={() => {
+						focusAfter.current = "revealed";
+						setExpanded(true);
+					}}
+				>
+					+{hidden} more
+				</button>
+			)}
+			{expanded && (
+				<button
+					type="button"
+					className="toolkit-more"
+					aria-expanded={true}
+					aria-label={`Show fewer ${category} tools`}
+					onClick={() => {
+						focusAfter.current = "more";
+						setExpanded(false);
+					}}
+				>
+					Show less
+				</button>
+			)}
+		</dd>
+	);
 }
 
 export default function StackGrid() {
@@ -96,27 +247,14 @@ export default function StackGrid() {
 								</span>
 							</span>
 						</dt>
-						<dd className="toolkit-chips">
-							{tools[layer].map((tool) => {
-								const pressed = tool.key === selectedKey;
-								const count = projectsUsing(tool.key).length;
-								return (
-									<button
-										type="button"
-										key={tool.key}
-										aria-pressed={pressed}
-										onClick={() => setSelectedKey(pressed ? null : tool.key)}
-									>
-										{tool.label}
-										{count > 0 && (
-											<span className="toolkit-count" aria-hidden="true">
-												{count}
-											</span>
-										)}
-									</button>
-								);
-							})}
-						</dd>
+						<ToolChips
+							category={layerMeta[layer].category}
+							tools={tools[layer]}
+							selectedKey={selectedKey}
+							onToggle={(key) =>
+								setSelectedKey(key === selectedKey ? null : key)
+							}
+						/>
 					</div>
 				))}
 			</dl>
@@ -156,8 +294,8 @@ export default function StackGrid() {
 						</span>
 					) : (
 						<span className="toolkit-readout-note">
-							Pick a sticker to trace it to the projects it shipped in. The
-							small number is how many.
+							Pick a tool to trace it to the projects it shipped in. The small
+							number is how many.
 						</span>
 					)}
 				</p>

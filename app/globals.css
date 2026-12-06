@@ -178,7 +178,6 @@
 	border-radius: 999px;
 	background: rgb(17 17 17 / 78%);
 	backdrop-filter: blur(16px) saturate(150%);
-	-webkit-backdrop-filter: blur(16px) saturate(150%);
 	box-shadow:
 		0 10px 30px -12px rgb(0 0 0 / 80%),
 		inset 0 1px 0 rgb(255 255 255 / 4%);
@@ -1434,77 +1433,38 @@ html:has(.work-dialog[open]) {
 
 /* ---------- Toolkit ---------- */
 
-/* A sticker sheet: each discipline is a paper note taped to the page, its tools
-   die-cut stickers. Continues the hero/contact sticker language (paper on dark,
-   tape, hard offset shadows). Tilt uses the `rotate` property, not transform,
-   so it composes with the reveal animation's `translate`. Text on paper is
-   always --on-yellow ink. */
+/* Each discipline is a card with the project cards' background (solid
+   --card, --card-hover on hover), its tools small pills. Yellow stays only
+   on the icons and the pressed tool. */
 .toolkit {
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
 }
-/* Three-column masonry via CSS columns: notes pack down each column, most
+/* Three-column masonry via CSS columns: cards pack down each column, most
    relevant first, in the order StackGrid sets (chosen so the columns end
-   level). DOM and tab order run note by note; the eye reads down. */
+   level). DOM and tab order run card by card; the eye reads down. */
 .toolkit-index {
 	columns: 3 280px;
-	column-gap: 28px;
-	/* Bottom padding, because columns truncate the last note's margin: without
-	   it the hard shadow runs straight into the readout. */
-	padding-block: 14px 32px;
+	column-gap: 20px;
+	/* Bottom padding, because columns truncate the last card's margin. */
+	padding-bottom: 24px;
 }
 .toolkit-row {
-	--paper: #f5f4ee;
-	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
-	padding: 24px 20px 20px;
-	border-radius: 4px;
-	background: var(--paper);
-	color: var(--on-yellow);
-	box-shadow: 8px 10px 0 var(--yellow-dim);
-	rotate: -0.9deg;
-	/* Kept whole in one column; the margin leaves room for the next note's
-	   tape and this one's shadow. */
+	padding: 22px 24px 22px;
+	border-radius: 22px;
+	background: var(--card);
+	color: var(--ink);
+	/* Kept whole in one column; the margin spaces the cards. */
 	break-inside: avoid;
-	margin-bottom: 44px;
+	margin-bottom: 20px;
 }
-.toolkit-row:nth-child(4n + 2) {
-	rotate: 0.7deg;
-}
-.toolkit-row:nth-child(4n + 3) {
-	rotate: -0.5deg;
-}
-.toolkit-row:nth-child(4n) {
-	rotate: 1deg;
-}
-/* The first note (AI tooling) is the one I reach for first: yellow paper. */
-.toolkit-row:first-child {
-	--paper: var(--yellow);
-}
+.toolkit-row:hover,
 .toolkit-row.is-active {
-	rotate: 0deg;
-	box-shadow: 10px 12px 0 rgb(255 214 10 / 40%);
-}
-/* Tape. Its box sits inside the note (top: 0) and the transform lifts it
-   above the edge: column fragmentation follows layout boxes, so a tape laid
-   out above a note that starts a column would also be painted at the foot of
-   the previous column. Transforms don't fragment. */
-.toolkit-row::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: 50%;
-	width: 84px;
-	height: 24px;
-	background: rgb(243 238 217 / 90%);
-	transform: translate(-50%, -12px) rotate(-3deg);
-	box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
-}
-.toolkit-row:nth-child(even)::before {
-	transform: translate(-50%, -12px) rotate(4deg);
+	background: var(--card-hover);
 }
 .toolkit-row-head {
 	display: grid;
@@ -1516,15 +1476,19 @@ html:has(.work-dialog[open]) {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 36px;
-	height: 36px;
-	border-radius: 10px;
-	border: 1.5px solid var(--on-yellow);
-	color: var(--on-yellow);
+	width: 38px;
+	height: 38px;
+	border-radius: 12px;
+	background: rgb(255 255 255 / 7%);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 22%),
+		inset 0 0 0 1px rgb(255 255 255 / 10%);
+	color: var(--yellow);
 }
 .toolkit-row.is-active .toolkit-icon {
-	background: var(--on-yellow);
-	color: var(--paper);
+	background: var(--yellow);
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%);
+	color: var(--on-yellow);
 }
 .toolkit-name {
 	display: flex;
@@ -1545,54 +1509,88 @@ html:has(.work-dialog[open]) {
 	font-weight: 400;
 	letter-spacing: 0;
 	text-transform: none;
-	color: rgb(10 10 10 / 68%);
+	color: rgb(245 244 238 / 66%);
 }
 .toolkit-chips {
+	/* Positioned, so the pills' offsetLeft/offsetTop are relative to the list
+	   when ToolChips measures them. */
+	position: relative;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 7px;
 }
+/* While ToolChips measures, clip to two rows (two 32px pills and the gap) so
+   the full list never flashes. */
+.toolkit-chips[data-measuring] {
+	max-height: 71px;
+	overflow: hidden;
+}
+.toolkit-chips .toolkit-more {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 12px;
+	border-radius: 999px;
+	border: 1px dashed rgb(255 255 255 / 22%);
+	background: none;
+	box-shadow: none;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--muted);
+	white-space: nowrap;
+	cursor: pointer;
+}
+.toolkit-chips .toolkit-more:hover {
+	border-color: rgb(255 255 255 / 40%);
+	color: var(--ink);
+}
+.toolkit-chips[data-measuring] .toolkit-more {
+	visibility: hidden;
+}
+/* Tool pills. */
 .toolkit-chips button {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
 	min-height: 32px;
-	padding: 0 11px;
+	padding: 0 12px;
 	border-radius: 999px;
-	background: rgb(255 255 255 / 50%);
-	border: 1.5px solid var(--on-yellow);
+	background: rgb(255 255 255 / 6%);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 16%),
+		inset 0 0 0 1px rgb(255 255 255 / 10%);
 	font-size: 14px;
 	font-weight: 500;
-	color: var(--on-yellow);
+	color: var(--ink-soft);
 	cursor: pointer;
 }
 .toolkit-chips button:hover {
-	background: rgb(255 255 255 / 85%);
-}
-.toolkit-chips button:focus-visible {
-	outline-color: var(--on-yellow);
-	outline-offset: 2px;
+	background: rgb(255 255 255 / 12%);
+	color: var(--ink);
 }
 .toolkit-count {
 	min-width: 18px;
 	padding: 1px 5px;
 	border-radius: 999px;
-	background: rgb(10 10 10 / 10%);
+	background: rgb(255 255 255 / 10%);
 	font-family: var(--font-mono), ui-monospace, monospace;
 	font-size: 11px;
 	line-height: 1.4;
 	text-align: center;
-	color: rgb(10 10 10 / 75%);
+	color: rgb(245 244 238 / 70%);
 }
-/* Pressed: the sticker flips to ink and peels slightly. */
+/* Pressed: the pill fills with yellow light. */
 .toolkit-chips button[aria-pressed="true"] {
-	background: var(--on-yellow);
-	color: var(--yellow);
-	rotate: -4deg;
+	background: var(--yellow);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 50%),
+		0 4px 16px -4px rgb(255 214 10 / 55%);
+	color: var(--on-yellow);
+	font-weight: 600;
 }
 .toolkit-chips button[aria-pressed="true"] .toolkit-count {
-	background: var(--yellow);
-	color: var(--on-yellow);
+	background: var(--on-yellow);
+	color: var(--yellow);
 }
 
 /* Readout: always in the layout, so pressing a chip never shifts the page, and
@@ -1659,23 +1657,6 @@ html:has(.work-dialog[open]) {
 }
 .toolkit-readout-note {
 	color: var(--muted);
-}
-
-/* Phones: one column, gentler tilt so the notes don't crowd the gutter. */
-@media (max-width: 599px) {
-	.toolkit-row {
-		margin-bottom: 36px;
-	}
-	.toolkit-row,
-	.toolkit-row:nth-child(n) {
-		rotate: -0.5deg;
-	}
-	.toolkit-row:nth-child(even) {
-		rotate: 0.5deg;
-	}
-	.toolkit-row.is-active {
-		rotate: 0deg;
-	}
 }
 
 /* ---------- Recommendation ---------- */
@@ -2542,15 +2523,13 @@ html:has(.work-dialog[open]) {
 		transform: translate(2px, -2px);
 	}
 	.toolkit-row {
-		transition:
-			rotate 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
-			box-shadow 320ms;
+		transition: background-color 160ms;
 	}
 	.toolkit-chips button {
 		transition:
 			background 160ms,
 			color 160ms,
-			rotate 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+			box-shadow 160ms,
 			transform 160ms;
 	}
 	.toolkit-chips button:active {
