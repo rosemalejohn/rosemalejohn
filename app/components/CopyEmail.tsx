@@ -23,7 +23,12 @@ export function CopyEmail({ email }: { email: string }) {
 	}
 
 	return (
-		<button type="button" className="contact-copy-button" onClick={copy}>
+		<button
+			type="button"
+			className="contact-copy-button"
+			data-copied={copied || undefined}
+			onClick={copy}
+		>
 			<span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
 		</button>
 	);

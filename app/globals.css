@@ -569,17 +569,6 @@
 	width: 0.6em;
 	color: var(--yellow);
 }
-.scribble-arrow {
-	flex: none;
-	width: 88px;
-	color: var(--on-yellow);
-	transform: rotate(-6deg);
-}
-@media (max-width: 540px) {
-	.scribble-arrow {
-		display: none;
-	}
-}
 
 /* ---------- Sections ---------- */
 
@@ -1685,122 +1674,221 @@ html:has(.work-dialog[open]) {
 }
 
 /* ---------- Contact ---------- */
+/* Homepage: a yellow card taped to the page. It continues the hero's
+   sticker language: paper on dark, tape, hard offset shadows. Text on the
+   card is always --on-yellow ink, so the copy button inverts to ink. */
 
 .contact {
-	position: relative;
-	isolation: isolate;
-	overflow: hidden;
-	margin-top: clamp(72px, 9vw, 120px);
-	padding: clamp(32px, 6vw, 72px);
-	border-radius: 28px;
-	background: var(--yellow);
-	color: var(--on-yellow);
+	--paper: var(--yellow);
+	--paper-ink: var(--on-yellow);
+	--paper-muted: rgb(10 10 10 / 68%);
+	margin-top: clamp(96px, 12vw, 160px);
 }
-/* The hero's texture in ink on yellow: a line grid with dots on its
-   crossings, strongest in the empty right side and fading out behind the
-   copy so it never competes with the text. */
-.contact::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	pointer-events: none;
-	background:
-		radial-gradient(circle, rgb(10 10 10 / 22%) 1.2px, transparent 1.6px) -1px
-		-1px / 32px 32px,
-		linear-gradient(rgb(10 10 10 / 7%) 1px, transparent 1px) 0 0 / 32px 32px,
-		linear-gradient(90deg, rgb(10 10 10 / 7%) 1px, transparent 1px) 0 0 / 32px
-		32px;
-	mask-image: radial-gradient(
-		ellipse 75% 110% at 100% 50%,
-		#000 10%,
-		rgb(0 0 0 / 35%) 55%,
-		transparent 85%
-	);
-}
-.contact :focus-visible {
-	outline-color: var(--on-yellow);
-}
-.contact ::selection {
-	background: var(--on-yellow);
-	color: var(--yellow);
-}
-.contact-eyebrow {
-	font-family: var(--font-mono), ui-monospace, monospace;
-	font-size: 13px;
-	font-weight: 500;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
+.contact:not(.contact-compact) {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: clamp(40px, 6vw, 88px);
+	align-items: center;
 }
 .contact h2 {
-	margin-top: 16px;
-	font-size: clamp(2.5rem, 7vw, 5.5rem);
-	font-stretch: 115%;
-	font-weight: 900;
-	line-height: 0.95;
-	letter-spacing: -0.04em;
+	font-size: clamp(1.9rem, 3.6vw, 3rem);
+	font-weight: 700;
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+}
+.contact-ask {
+	color: var(--muted);
+}
+.note {
+	position: relative;
+	container-type: inline-size;
+	justify-self: end;
+	width: 100%;
+	max-width: 480px;
+	padding: clamp(20px, 2.4vw, 28px) clamp(20px, 2.6vw, 32px);
+	border-radius: 4px;
+	background: var(--paper);
+	color: var(--paper-ink);
+	box-shadow: 10px 12px 0 var(--yellow-dim);
+	transform: rotate(1.2deg);
+}
+.note :focus-visible {
+	outline-color: var(--paper-ink);
+}
+.note-tape {
+	position: absolute;
+	top: -14px;
+	left: 50%;
+	width: 96px;
+	height: 26px;
+	background: #f3eed9;
+	transform: translateX(-50%) rotate(-3deg);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+}
+.note-label {
+	font-family: var(--font-mono), ui-monospace, monospace;
+	font-size: 12px;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
+	color: var(--paper-muted);
 }
-.contact-copy {
-	max-width: 52ch;
+.note-email {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+	margin-top: 14px;
+	padding: 0 0.6em 0.12em 0;
+	font-family: var(--font-display), system-ui, sans-serif;
+	/* Sized from the paper's width (container query units) so the address
+	   always fits on one line. */
+	font-size: clamp(1rem, 7.4cqi, 2.75rem);
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.035em;
+	white-space: nowrap;
+	/* Ink underline drawn in from the left on hover. */
+	background:
+		linear-gradient(var(--paper-ink), var(--paper-ink)) left 0 bottom 0 / 0%
+		0.07em no-repeat;
+}
+.note-email .arrow {
+	position: absolute;
+	top: 0.1em;
+	right: 0;
+	width: 0.45em;
+	height: 0.45em;
+}
+/* Underline stops at the text; the padding on the right holds the arrow. */
+.note-email:focus-visible {
+	background-size: calc(100% - 0.6em) 0.07em;
+}
+.note-foot {
 	margin-top: 20px;
-	font-size: 17px;
+	padding-top: 20px;
+	border-top: 1px dashed rgb(10 10 10 / 28%);
 }
-.contact-email {
+/* Same metrics as .button-primary so it reads as one of the site's buttons. */
+.contact-copy-button {
 	display: inline-flex;
 	align-items: center;
-	gap: 12px;
-	margin-top: 36px;
-	min-height: 56px;
-	padding: 0 26px;
+	justify-content: center;
+	min-height: 48px;
+	min-width: 9em;
+	padding: 0 22px;
 	border-radius: 999px;
 	background: var(--on-yellow);
 	color: var(--yellow);
-	font-size: clamp(16px, 2vw, 20px);
+	font-size: 15px;
 	font-weight: 600;
-	max-width: 100%;
-	overflow-wrap: anywhere;
-}
-.contact-email:hover {
-	background: #222;
-}
-.contact-actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 12px;
-	margin-top: 36px;
-}
-.contact-actions .contact-email {
-	margin-top: 0;
-}
-.contact-copy-button {
-	min-height: 56px;
-	min-width: 8.5em;
-	padding: 0 22px;
-	border: 1.5px solid var(--on-yellow);
-	border-radius: 999px;
-	font-size: 16px;
-	font-weight: 600;
-	color: var(--on-yellow);
+	white-space: nowrap;
 	cursor: pointer;
 }
+.contact-copy-button[data-copied] {
+	background: var(--ink);
+	color: var(--on-yellow);
+}
+
+@media (max-width: 899px) {
+	.contact:not(.contact-compact) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.note {
+		justify-self: start;
+		transform: rotate(0.6deg);
+	}
+}
+
+.contact-address {
+	position: relative;
+	display: inline-block;
+	padding: 0 0.55em 0.14em 0;
+	line-height: 1.05;
+	color: var(--ink);
+}
+.contact-address::before,
+.contact-address::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 3px;
+	border-radius: 4px;
+	background: var(--line-strong);
+}
+.contact-address::after {
+	background: var(--yellow);
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+.contact-address:focus-visible::after {
+	transform: scaleX(1);
+}
+.contact-address .arrow {
+	position: absolute;
+	top: 0.12em;
+	right: 0;
+	width: 0.42em;
+	height: 0.42em;
+	color: var(--yellow);
+}
+
+/* /projects: a one-line sign-off. */
 .contact-compact {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
+	align-items: baseline;
 	justify-content: space-between;
-	gap: 16px;
+	gap: 8px 24px;
+	padding-top: clamp(24px, 3vw, 36px);
+	border-top: 1px solid var(--line-strong);
 }
-.contact-compact .contact-email {
-	margin-top: 0;
+.contact-compact .contact-eyebrow,
+.contact-compact .contact-address {
+	font-family: var(--font-display), system-ui, sans-serif;
+	font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+	font-weight: 700;
+	letter-spacing: -0.03em;
 }
 .contact-compact .contact-eyebrow {
-	font-family: var(--font-display), system-ui, sans-serif;
-	font-stretch: 112%;
-	font-size: clamp(1.5rem, 3vw, 2.25rem);
-	font-weight: 800;
-	letter-spacing: -0.02em;
+	color: var(--muted);
+}
+@media (hover: hover) and (pointer: fine) {
+	.contact-address:hover::after {
+		transform: scaleX(1);
+	}
+	.note-email:hover {
+		background-size: calc(100% - 0.6em) 0.07em;
+	}
+	.note-email:hover .arrow {
+		transform: translate(2px, -2px);
+	}
+	.contact-copy-button:not([data-copied]):hover {
+		background: #222;
+		transform: translate(-2px, -3px) rotate(-1deg);
+		box-shadow: 3px 4px 0 rgb(10 10 10 / 25%);
+	}
+	.contact-copy-button:not([data-copied]):hover:active {
+		transform: translate(1px, 1px);
+		box-shadow: 0 0 0 transparent;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.contact-address::after {
+		transition: transform 420ms cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	.note-email {
+		transition: background-size 380ms cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	.note-email .arrow {
+		transition: transform 180ms ease-out;
+	}
+	.contact-copy-button {
+		transition:
+			background 160ms,
+			transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+			box-shadow 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
 }
 
 /* ---------- Archive ---------- */
@@ -2024,16 +2112,6 @@ html:has(.work-dialog[open]) {
    - text links get a marker underline drawn in from the left.
    States live here; their timing lives in the reduced-motion-safe block. */
 
-.contact-copy-button {
-	background-image: linear-gradient(var(--sweep), var(--sweep));
-	background-repeat: no-repeat;
-	background-position: left center;
-	background-size: 0% 100%;
-}
-.contact-copy-button {
-	--sweep: var(--on-yellow);
-}
-
 .text-link,
 .social-links a,
 .footer-links a,
@@ -2062,23 +2140,10 @@ html:has(.work-dialog[open]) {
 		transform: translate(-2px, -3px) rotate(-1deg);
 		box-shadow: 3px 4px 0 #ffd60a59;
 	}
-	.contact-email:hover {
-		transform: translate(-2px, -3px) rotate(-1deg);
-		box-shadow: 3px 4px 0 #0a0a0a40;
-	}
 	.button-primary:hover:active,
-	.header-contact:hover:active,
-	.contact-email:hover:active {
+	.header-contact:hover:active {
 		transform: translate(1px, 1px);
 		box-shadow: 0 0 0 transparent;
-	}
-
-	.contact-copy-button:hover {
-		background-size: 100% 100%;
-		color: var(--yellow);
-	}
-	.contact-copy-button:active {
-		transform: scale(0.97);
 	}
 
 	.text-link:hover::after,
@@ -2169,13 +2234,11 @@ html:has(.work-dialog[open]) {
 	}
 	/* Below-the-fold scribbles draw as they scroll in where scroll-driven
 	   animations exist; elsewhere they draw on load. */
-	.scribble-burst path,
-	.scribble-arrow path {
+	.scribble-burst path {
 		animation: scribble-draw 600ms 200ms ease-out both;
 	}
 	@supports (animation-timeline: view()) {
-		.scribble-burst path,
-		.scribble-arrow path {
+		.scribble-burst path {
 			animation: scribble-draw linear both;
 			animation-timeline: view();
 			animation-range: entry 40% cover 35%;
@@ -2303,9 +2366,7 @@ html:has(.work-dialog[open]) {
 	.header-contact,
 	.toolkit-icon,
 	.toolkit-readout,
-	.toolkit-chips button,
-	.contact-copy-button,
-	.contact-email {
+	.toolkit-chips button {
 		transition:
 			background 160ms,
 			border-color 160ms,
@@ -2313,8 +2374,7 @@ html:has(.work-dialog[open]) {
 			transform 160ms;
 	}
 	.button-primary:active,
-	.header-contact:active,
-	.contact-email:active {
+	.header-contact:active {
 		transform: translateY(1px);
 	}
 	.career-toggle {
@@ -2325,8 +2385,7 @@ html:has(.work-dialog[open]) {
 			color 160ms;
 	}
 	.button-primary .arrow,
-	.header-contact .arrow,
-	.contact-email .arrow {
+	.header-contact .arrow {
 		transition: transform 180ms ease-out;
 	}
 	@supports (interpolate-size: allow-keywords) and
@@ -2365,20 +2424,12 @@ html:has(.work-dialog[open]) {
 		pointer: fine
 	) {
 	.button-primary,
-	.header-contact,
-	.contact-email {
+	.header-contact {
 		transition:
 			background 160ms,
 			color 160ms,
 			transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
 			box-shadow 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
-	}
-	.contact-copy-button {
-		transition:
-			background-size 320ms cubic-bezier(0.65, 0, 0.35, 1),
-			border-color 160ms,
-			color 200ms 60ms,
-			transform 120ms ease-out;
 	}
 	.nav-link {
 		transition:
@@ -2426,8 +2477,7 @@ html:has(.work-dialog[open]) {
 		transform: scale(1.04);
 	}
 	.button-primary:hover .arrow,
-	.header-contact:hover .arrow,
-	.contact-email:hover .arrow {
+	.header-contact:hover .arrow {
 		transform: translate(2px, -2px);
 	}
 	.toolkit-row::before {

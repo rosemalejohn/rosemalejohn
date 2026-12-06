@@ -241,7 +241,7 @@ test("contact email can be copied", async ({ page, context }) => {
 
 test("contact block and footer links", async ({ page }) => {
 	await expect(
-		page.getByRole("heading", { name: "Let’s talk it through." }),
+		page.getByRole("heading", { name: "Tell me about it." }),
 	).toBeVisible();
 	await expect(
 		page

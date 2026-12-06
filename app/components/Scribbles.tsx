@@ -46,24 +46,3 @@ export function ScribbleBurst() {
 		</svg>
 	);
 }
-
-/** Curly arrow with a loop, pointing right. */
-export function ScribbleArrow() {
-	return (
-		<svg
-			className="scribble scribble-arrow"
-			aria-hidden="true"
-			viewBox="0 0 96 48"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="3"
-			strokeLinecap="round"
-			strokeLinejoin="round"
-		>
-			<path
-				pathLength={1}
-				d="M4 10c10 22 26 30 40 24 10-4 8-18-1-16-9 2-6 18 8 22 13 4 28-2 40-10M78 22l13 8-15 4"
-			/>
-		</svg>
-	);
-}

@@ -54,7 +54,7 @@ export default function Projects() {
 			</section>
 			<section className="contact contact-compact" aria-label="Contact">
 				<p className="contact-eyebrow">Have something in mind?</p>
-				<a href="mailto:rosemalejohn@gmail.com" className="contact-email">
+				<a href="mailto:rosemalejohn@gmail.com" className="contact-address">
 					Let’s talk <Arrow diagonal />
 				</a>
 			</section>

@@ -4,11 +4,7 @@ import { Arrow } from "./components/Arrow";
 import { CopyEmail } from "./components/CopyEmail";
 import { ProjectExplorer } from "./components/ProjectExplorer";
 import Recommendations from "./components/Recommendations";
-import {
-	ScribbleArrow,
-	ScribbleBurst,
-	ScribbleUnderline,
-} from "./components/Scribbles";
+import { ScribbleBurst, ScribbleUnderline } from "./components/Scribbles";
 import SectionHeading from "./components/SectionHeading";
 import StackGrid from "./components/StackGrid";
 import Work from "./components/Work";
@@ -230,18 +226,22 @@ export default function Home() {
 				className="contact"
 				aria-labelledby="contact-heading"
 			>
-				<p className="contact-eyebrow">Have a project or role in mind?</p>
-				<h2 id="contact-heading">Let’s talk it through.</h2>
-				<p className="contact-copy">
-					Available for remote contract and full-time work, with working hours
-					that overlap Australia and Singapore.
-				</p>
-				<div className="contact-actions">
-					<ScribbleArrow />
-					<a href="mailto:rosemalejohn@gmail.com" className="contact-email">
-						rosemalejohn@gmail.com <Arrow diagonal />
+				<div className="contact-intro">
+					<h2 id="contact-heading">
+						<span className="contact-ask">Hiring, or building something?</span>{" "}
+						Tell me about it.
+					</h2>
+				</div>
+				<div className="note">
+					<span className="note-tape" aria-hidden="true" />
+					<p className="note-label">Write to me at</p>
+					<a href="mailto:rosemalejohn@gmail.com" className="note-email">
+						rosemalejohn@gmail.com
+						<Arrow diagonal />
 					</a>
-					<CopyEmail email="rosemalejohn@gmail.com" />
+					<div className="note-foot">
+						<CopyEmail email="rosemalejohn@gmail.com" />
+					</div>
 				</div>
 			</section>
 		</div>
