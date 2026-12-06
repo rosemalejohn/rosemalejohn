@@ -47,9 +47,9 @@ function formatDuration(from: string, to: string): string {
 
 const works: Role[] = [
 	{
-		company: "Product development agency",
+		company: "All X LLC",
 		role: "Senior Full Stack Web Developer",
-		location: "Davao, Philippines",
+		location: "Melbourne, Australia",
 		from: "Jul 2019",
 		to: "Present",
 		highlights: [
