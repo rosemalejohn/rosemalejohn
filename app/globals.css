@@ -1441,14 +1441,25 @@ html:has(.work-dialog[open]) {
 	flex-direction: column;
 	gap: 16px;
 }
-/* Three-column masonry via CSS columns: cards pack down each column, most
-   relevant first, in the order StackGrid sets (chosen so the columns end
-   level). DOM and tab order run card by card; the eye reads down. */
+/* Three fixed columns, each card pinned to one (see StackGrid), so a card
+   that expands only pushes down the cards beneath it instead of reflowing
+   into another column as CSS columns would. They stack below 860px. */
 .toolkit-index {
-	columns: 3 280px;
-	column-gap: 20px;
-	/* Bottom padding, because columns truncate the last card's margin. */
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+	align-items: start;
 	padding-bottom: 24px;
+}
+.toolkit-column {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+@media (max-width: 859px) {
+	.toolkit-index {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
 .toolkit-row {
 	display: flex;
@@ -1458,9 +1469,6 @@ html:has(.work-dialog[open]) {
 	border-radius: 22px;
 	background: var(--card);
 	color: var(--ink);
-	/* Kept whole in one column; the margin spaces the cards. */
-	break-inside: avoid;
-	margin-bottom: 20px;
 }
 .toolkit-row:hover,
 .toolkit-row.is-active {

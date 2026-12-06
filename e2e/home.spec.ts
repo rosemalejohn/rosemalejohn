@@ -208,6 +208,28 @@ test("toolkit cards cap at two rows and expand on demand", async ({ page }) => {
 	await expect(more).toBeFocused();
 });
 
+test("expanding a toolkit card keeps every card in its column", async ({
+	page,
+}) => {
+	// Regression: with CSS columns, a card that grew reflowed into another
+	// column and vanished from where the user was looking.
+	const toolkit = page.locator("#toolkit");
+	const rows = toolkit.locator(".toolkit-row");
+	const lefts = () =>
+		rows.evaluateAll((els) =>
+			els.map((el) => Math.round(el.getBoundingClientRect().left)),
+		);
+	const before = await lefts();
+	const devops = toolkit.locator(".toolkit-row", { hasText: "DevOps" });
+	const more = devops.getByRole("button", { name: /more DevOps tools/ });
+	if (!(await more.isVisible())) return; // everything already fits
+	await more.click();
+	await expect(
+		devops.getByRole("button", { name: "Show fewer DevOps tools" }),
+	).toBeVisible();
+	expect(await lefts()).toEqual(before);
+});
+
 test("toolkit tools reveal the projects that used them", async ({ page }) => {
 	const toolkit = page.locator("#toolkit");
 	const laravel = toolkit.getByRole("button", { name: "Laravel", exact: true });

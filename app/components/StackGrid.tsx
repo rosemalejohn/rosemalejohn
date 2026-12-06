@@ -200,19 +200,16 @@ function ToolChips({
 export default function StackGrid() {
 	const tools = toolsByLayer();
 	const [selectedKey, setSelectedKey] = useState<string | null>(null);
-	// Display order, most relevant first. The masonry fills down its three
-	// columns, and this order lands them level: AI + Frontend, Backend +
-	// Integrations, DevOps + Testing + Automation. On phones it is simply the
-	// reading order.
-	const layers: Layer[] = [
-		"ai",
-		"surface",
-		"server",
-		"services",
-		"ground",
-		"testing",
-		"automation",
+	// Each card is pinned to a column, most relevant first, so expanding a
+	// card only pushes down the cards beneath it; it never reflows into
+	// another column. Below 860px the columns stack, giving the reading order
+	// AI, Frontend, Backend, Integrations, DevOps, Testing, Automation.
+	const columns: Layer[][] = [
+		["ai", "surface"],
+		["server", "services"],
+		["ground", "testing", "automation"],
 	];
+	const layers = columns.flat();
 	const selected = layers
 		.flatMap((layer) => tools[layer])
 		.find((tool) => tool.key === selectedKey);
@@ -223,41 +220,45 @@ export default function StackGrid() {
 
 	return (
 		<div className="toolkit">
-			<dl className="toolkit-index">
-				{layers.map((layer) => (
-					<div
-						className={
-							selected && tools[layer].includes(selected)
-								? "toolkit-row is-active"
-								: "toolkit-row"
-						}
-						key={layer}
-						data-layer={layer}
-					>
-						<dt className="toolkit-row-head">
-							<span className="toolkit-icon">
-								<Icon path={iconPaths[layer]} />
-							</span>
-							<span className="toolkit-name">
-								<span className="toolkit-title">
-									{layerMeta[layer].category}
-								</span>
-								<span className="toolkit-caption">
-									{layerMeta[layer].caption}
-								</span>
-							</span>
-						</dt>
-						<ToolChips
-							category={layerMeta[layer].category}
-							tools={tools[layer]}
-							selectedKey={selectedKey}
-							onToggle={(key) =>
-								setSelectedKey(key === selectedKey ? null : key)
-							}
-						/>
-					</div>
+			<div className="toolkit-index">
+				{columns.map((column) => (
+					<dl className="toolkit-column" key={column[0]}>
+						{column.map((layer) => (
+							<div
+								className={
+									selected && tools[layer].includes(selected)
+										? "toolkit-row is-active"
+										: "toolkit-row"
+								}
+								key={layer}
+								data-layer={layer}
+							>
+								<dt className="toolkit-row-head">
+									<span className="toolkit-icon">
+										<Icon path={iconPaths[layer]} />
+									</span>
+									<span className="toolkit-name">
+										<span className="toolkit-title">
+											{layerMeta[layer].category}
+										</span>
+										<span className="toolkit-caption">
+											{layerMeta[layer].caption}
+										</span>
+									</span>
+								</dt>
+								<ToolChips
+									category={layerMeta[layer].category}
+									tools={tools[layer]}
+									selectedKey={selectedKey}
+									onToggle={(key) =>
+										setSelectedKey(key === selectedKey ? null : key)
+									}
+								/>
+							</div>
+						))}
+					</dl>
 				))}
-			</dl>
+			</div>
 
 			<div className={selected ? "toolkit-readout is-live" : "toolkit-readout"}>
 				<span className="toolkit-readout-label" aria-hidden="true">
