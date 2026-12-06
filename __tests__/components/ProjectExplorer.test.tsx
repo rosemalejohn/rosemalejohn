@@ -93,3 +93,28 @@ test("product rows select in place instead of linking off-site", () => {
 		).toBe(project.link);
 	}
 });
+
+test("arrow keys move the selection through the list and wrap", () => {
+	render(<ProjectExplorer projects={featuredProjects} />);
+	const pressed = (name: string) =>
+		screen
+			.getByRole("button", { name: `View ${name}` })
+			.getAttribute("aria-pressed");
+	const first = featuredProjects[0].name;
+	const second = featuredProjects[1].name;
+	const last = featuredProjects[featuredProjects.length - 1].name;
+
+	fireEvent.keyDown(screen.getByRole("button", { name: `View ${first}` }), {
+		key: "ArrowDown",
+	});
+	expect(pressed(second)).toBe("true");
+	expect(document.activeElement?.getAttribute("aria-label")).toBe(
+		`View ${second}`,
+	);
+
+	fireEvent.keyDown(document.activeElement as Element, { key: "End" });
+	expect(pressed(last)).toBe("true");
+
+	fireEvent.keyDown(document.activeElement as Element, { key: "ArrowDown" });
+	expect(pressed(first)).toBe("true");
+});

@@ -121,9 +121,6 @@
 	border: 1px solid var(--line-strong);
 	color: var(--ink);
 }
-.button-ghost:hover {
-	border-color: var(--ink);
-}
 .button-ghost .arrow {
 	transform: rotate(90deg);
 }
@@ -135,9 +132,6 @@
 	font-size: 15px;
 	font-weight: 500;
 	color: var(--yellow);
-}
-.text-link:hover {
-	text-decoration: underline;
 }
 
 /* ---------- Shell ---------- */
@@ -287,25 +281,6 @@
 	gap: 14px;
 	flex: none;
 }
-.local-time {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	font-family: var(--font-mono), ui-monospace, monospace;
-	font-size: 13px;
-	color: var(--ink);
-	font-variant-numeric: tabular-nums;
-}
-.local-time-label {
-	color: var(--muted);
-}
-.local-time-dot {
-	width: 7px;
-	height: 7px;
-	border-radius: 999px;
-	background: var(--yellow);
-	box-shadow: 0 0 0 3px var(--yellow-dim);
-}
 .header-contact {
 	min-height: 46px;
 	padding: 0 20px;
@@ -399,13 +374,6 @@
 	   ("APPLICATIONS.") always fits beside the portrait. */
 	container-type: inline-size;
 	min-width: 0;
-}
-.hero-topline {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 12px 20px;
-	margin-bottom: 28px;
 }
 .hero h1,
 .archive-introduction h1 {
@@ -551,80 +519,49 @@
 	font-weight: 600;
 	transform: rotate(12deg);
 }
-.hero-stats {
-	grid-column: 1 / -1;
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	margin-top: 24px;
-	border-top: 1px solid var(--line);
-	border-bottom: 1px solid var(--line);
-}
-.hero-stats > div {
-	display: flex;
-	flex-direction: column-reverse;
-	justify-content: flex-end;
-	gap: 6px;
-	padding: 24px 24px 24px 0;
-}
-.hero-stats > div + div {
-	padding-left: 24px;
-	border-left: 1px solid var(--line);
-}
-.hero-stats dd {
-	font-family: var(--font-display), system-ui, sans-serif;
-	font-stretch: 112%;
-	font-size: clamp(1.75rem, 3vw, 2.5rem);
-	font-weight: 800;
-	line-height: 1;
-	letter-spacing: -0.03em;
-}
-.hero-stats > div:first-child dd {
-	color: var(--yellow);
-}
-.hero-stats dt {
-	font-size: 13px;
-	line-height: 1.45;
-	color: var(--muted);
-}
 
-/* ---------- Ticker ---------- */
+/* ---------- Scribbles ---------- */
+/* Hand-drawn accents (app/components/Scribbles.tsx). Static by default; the
+   motion block below draws them in. */
 
-.ticker {
-	/* Full-bleed: escape the shell's max-width. body clips the x overflow. */
-	width: 100vw;
-	margin-left: calc(50% - 50vw);
-	overflow: hidden;
-	background: var(--yellow);
-	color: var(--on-yellow);
-	border-block: 1px solid var(--yellow);
-}
-.ticker-track {
-	display: flex;
-	width: max-content;
-}
-.ticker ul {
-	display: flex;
-	flex: none;
-}
-.ticker li {
-	display: flex;
-	align-items: center;
-	padding: 14px 0;
-	font-family: var(--font-display), system-ui, sans-serif;
-	font-stretch: 112%;
-	font-size: 18px;
-	font-weight: 800;
-	letter-spacing: -0.01em;
-	text-transform: uppercase;
+/* Wraps the last phrase of a heading so the scribble follows the words,
+   not the full width of the block. */
+.scribbled {
+	position: relative;
+	display: inline-block;
 	white-space: nowrap;
 }
-.ticker li::after {
-	content: "//";
-	margin: 0 20px;
-	font-family: var(--font-mono), ui-monospace, monospace;
-	font-size: 16px;
-	font-weight: 500;
-	letter-spacing: -0.04em;
+.scribble {
+	pointer-events: none;
+	overflow: visible;
+}
+.scribble-underline {
+	position: absolute;
+	left: -3%;
+	bottom: -0.3em;
+	width: 106%;
+	height: 0.3em;
+	color: var(--yellow);
+	stroke-width: clamp(3px, 0.07em, 7px);
+	transform: rotate(-1.5deg);
+}
+.scribble-burst {
+	position: absolute;
+	right: -0.68em;
+	top: -0.12em;
+	width: 0.6em;
+	color: var(--yellow);
+}
+.scribble-arrow {
+	flex: none;
+	width: 88px;
+	color: var(--on-yellow);
+	transform: rotate(-6deg);
+}
+@media (max-width: 540px) {
+	.scribble-arrow {
+		display: none;
+	}
 }
 
 /* ---------- Sections ---------- */
@@ -946,6 +883,30 @@
 .about-copy p + p {
 	margin-top: 18px;
 }
+.about-capabilities {
+	margin-top: 28px;
+	border-top: 1px solid var(--line);
+}
+.about-capabilities > div {
+	display: grid;
+	grid-template-columns: 64px minmax(0, 1fr);
+	gap: 16px;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--line);
+}
+.about-capabilities dt {
+	padding-top: 4px;
+	font-family: var(--font-mono), ui-monospace, monospace;
+	font-size: 12px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--yellow);
+}
+.about-capabilities dd {
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--ink);
+}
 .about-meta {
 	display: flex;
 	flex-wrap: wrap;
@@ -973,9 +934,6 @@
 	font-size: 15px;
 	font-weight: 500;
 	color: var(--yellow);
-}
-.social-links a:hover {
-	text-decoration: underline;
 }
 .social-links .arrow {
 	width: 16px;
@@ -1160,17 +1118,43 @@
 	color: var(--on-yellow);
 }
 .toolkit-group dd {
+	margin-top: 16px;
+}
+.toolkit-chips {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
-	margin-top: 16px;
 }
-.toolkit-group dd span {
+.toolkit-chips button {
 	padding: 3px 10px;
 	border-radius: 999px;
 	background: var(--bg-raised);
 	border: 1px solid var(--line);
 	font-size: 14px;
+	color: var(--ink-soft);
+	cursor: pointer;
+}
+.toolkit-chips button:hover {
+	border-color: var(--line-strong);
+	color: var(--ink);
+}
+.toolkit-chips button[aria-pressed="true"] {
+	background: var(--yellow);
+	border-color: var(--yellow);
+	color: var(--on-yellow);
+}
+.toolkit-group.has-selection {
+	border-color: var(--line-strong);
+}
+.toolkit-usage:empty {
+	display: none;
+}
+.toolkit-usage {
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid var(--line);
+	font-size: 14px;
+	line-height: 1.55;
 	color: var(--ink-soft);
 }
 
@@ -1310,9 +1294,6 @@
 	color: var(--yellow);
 	cursor: pointer;
 }
-.recommendation summary:hover {
-	text-decoration: underline;
-}
 .recommendation details p {
 	margin-top: 12px;
 	color: var(--ink-soft);
@@ -1372,6 +1353,27 @@
 }
 .contact-email:hover {
 	background: #222;
+}
+.contact-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-top: 36px;
+}
+.contact-actions .contact-email {
+	margin-top: 0;
+}
+.contact-copy-button {
+	min-height: 56px;
+	min-width: 8.5em;
+	padding: 0 22px;
+	border: 1.5px solid var(--on-yellow);
+	border-radius: 999px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--on-yellow);
+	cursor: pointer;
 }
 .contact-compact {
 	display: flex;
@@ -1552,12 +1554,6 @@ a.project-entry:hover {
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 1100px) {
-	.local-time {
-		display: none;
-	}
-}
-
 @media (max-width: 1023px) {
 	.toolkit-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1581,16 +1577,6 @@ a.project-entry:hover {
 		grid-row: 1;
 		justify-self: center;
 		max-width: 320px;
-	}
-	.hero-stats {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-	.hero-stats > div:nth-child(3) {
-		padding-left: 0;
-		border-left: 0;
-	}
-	.hero-stats > div:nth-child(n + 3) {
-		border-top: 1px solid var(--line);
 	}
 	.about {
 		grid-template-columns: minmax(0, 1fr);
@@ -1717,15 +1703,6 @@ a.project-entry:hover {
 		grid-column: 1 / -1;
 		text-align: left;
 	}
-	.hero-stats > div {
-		padding-right: 12px;
-	}
-	.hero-stats > div + div {
-		padding-left: 12px;
-	}
-	.hero-stats > div:nth-child(3) {
-		padding-left: 0;
-	}
 	.identity-name {
 		font-size: 15px;
 	}
@@ -1743,6 +1720,102 @@ a.project-entry:hover {
 }
 
 /* ---------- Motion ---------- */
+
+/* ---------- Hover interactions ---------- */
+/* Same sticker-and-marker language as the hero:
+   - filled buttons peel up like a sticker and press flat on click;
+   - outline buttons fill with a marker sweep from the left;
+   - text links get a marker underline drawn in from the left.
+   States live here; their timing lives in the reduced-motion-safe block. */
+
+.button-ghost,
+.contact-copy-button {
+	background-image: linear-gradient(var(--sweep), var(--sweep));
+	background-repeat: no-repeat;
+	background-position: left center;
+	background-size: 0% 100%;
+}
+.button-ghost {
+	--sweep: var(--yellow);
+}
+.contact-copy-button {
+	--sweep: var(--on-yellow);
+}
+
+.text-link,
+.social-links a,
+.footer-links a,
+.recommendation summary {
+	position: relative;
+}
+.text-link::after,
+.social-links a::after,
+.footer-links a::after,
+.recommendation summary::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: calc(50% - 0.95em);
+	height: 2px;
+	border-radius: 2px;
+	background: currentColor;
+	transform: scaleX(0) rotate(-1deg);
+	transform-origin: left center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.button-primary:hover,
+	.header-contact:hover {
+		transform: translate(-2px, -3px) rotate(-1deg);
+		box-shadow: 3px 4px 0 #ffd60a59;
+	}
+	.contact-email:hover {
+		transform: translate(-2px, -3px) rotate(-1deg);
+		box-shadow: 3px 4px 0 #0a0a0a40;
+	}
+	.button-primary:hover:active,
+	.header-contact:hover:active,
+	.contact-email:hover:active {
+		transform: translate(1px, 1px);
+		box-shadow: 0 0 0 transparent;
+	}
+
+	.button-ghost:hover {
+		border-color: var(--yellow);
+		background-size: 100% 100%;
+		color: var(--on-yellow);
+	}
+	.contact-copy-button:hover {
+		background-size: 100% 100%;
+		color: var(--yellow);
+	}
+	.button-ghost:active,
+	.contact-copy-button:active {
+		transform: scale(0.97);
+	}
+
+	.text-link:hover::after,
+	.social-links a:hover::after,
+	.footer-links a:hover::after,
+	.recommendation summary:hover::after {
+		transform: scaleX(1) rotate(-1deg);
+	}
+
+	.nav-link:active {
+		transform: scale(0.95);
+	}
+}
+
+@keyframes arrow-bob {
+	0%,
+	100% {
+		transform: rotate(90deg) translateX(0);
+	}
+	50% {
+		transform: rotate(90deg) translateX(4px);
+	}
+}
 
 @keyframes rise {
 	from {
@@ -1764,17 +1837,44 @@ a.project-entry:hover {
 		transform: translateY(0);
 	}
 }
-@keyframes ticker {
-	to {
-		transform: translateX(-50%);
-	}
-}
 @keyframes disclosure-fade {
 	from {
 		opacity: 0;
 	}
 	to {
 		opacity: 1;
+	}
+}
+
+@keyframes scribble-draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.scribble path {
+		stroke-dasharray: 1;
+	}
+	.scribble-underline path {
+		animation: scribble-draw 700ms 520ms cubic-bezier(0.65, 0, 0.35, 1) both;
+	}
+	/* Below-the-fold scribbles draw as they scroll in where scroll-driven
+	   animations exist; elsewhere they draw on load. */
+	.scribble-burst path,
+	.scribble-arrow path {
+		animation: scribble-draw 600ms 200ms ease-out both;
+	}
+	@supports (animation-timeline: view()) {
+		.scribble-burst path,
+		.scribble-arrow path {
+			animation: scribble-draw linear both;
+			animation-timeline: view();
+			animation-range: entry 40% cover 35%;
+		}
 	}
 }
 
@@ -1789,12 +1889,6 @@ a.project-entry:hover {
 	}
 	.hero-portrait {
 		animation-delay: 120ms;
-	}
-	.ticker-track {
-		animation: ticker 48s linear infinite;
-	}
-	.ticker:hover .ticker-track {
-		animation-play-state: paused;
 	}
 	.project-detail {
 		animation: detail-arrive 260ms ease-out;
@@ -1818,6 +1912,8 @@ a.project-entry:hover {
 	.button-ghost,
 	.header-contact,
 	.toolkit-group,
+	.toolkit-chips button,
+	.contact-copy-button,
 	.contact-email {
 		transition:
 			background 160ms,
@@ -1878,6 +1974,52 @@ a.project-entry:hover {
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (
 		pointer: fine
 	) {
+	.button-primary,
+	.header-contact,
+	.contact-email {
+		transition:
+			background 160ms,
+			color 160ms,
+			transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+			box-shadow 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+	.button-ghost,
+	.contact-copy-button {
+		transition:
+			background-size 320ms cubic-bezier(0.65, 0, 0.35, 1),
+			border-color 160ms,
+			color 200ms 60ms,
+			transform 120ms ease-out;
+	}
+	.nav-link {
+		transition:
+			background 160ms,
+			color 160ms,
+			transform 120ms ease-out;
+	}
+	.button-ghost:hover .arrow {
+		animation: arrow-bob 700ms ease-in-out infinite;
+	}
+	.text-link::after,
+	.social-links a::after,
+	.footer-links a::after,
+	.recommendation summary::after {
+		transition: transform 280ms cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	.text-link .arrow,
+	.social-links .arrow,
+	.footer-links .arrow,
+	.work-footnote .arrow {
+		transition: transform 180ms ease-out;
+	}
+	.text-link:hover .arrow {
+		transform: translateX(3px);
+	}
+	.social-links a:hover .arrow,
+	.footer-links a:hover .arrow,
+	.work-footnote a:hover .arrow {
+		transform: translate(2px, -2px);
+	}
 	.hero-portrait:hover .portrait-cutout {
 		transform: translateX(-46%) translateY(-10px) rotate(0deg) scale(1.03);
 	}

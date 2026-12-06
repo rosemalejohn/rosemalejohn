@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import { projects } from "../data/projects";
 import { aiTools, layerMeta, layerOrder, toolsByLayer } from "../data/stack";
 
 const iconPaths = {
@@ -27,27 +31,72 @@ function Icon({ path }: { path: string }) {
 	);
 }
 
+/** Names of the projects whose recorded stack includes this tool. */
+function projectsUsing(key: string): string[] {
+	return projects
+		.filter((project) => project.stack?.includes(key))
+		.map((project) => project.name);
+}
+
+function usageText(label: string, names: string[]): string {
+	if (names.length === 0) {
+		return `${label} runs across the work rather than one product.`;
+	}
+	const count = names.length === 1 ? "1 project" : `${names.length} projects`;
+	return `${label} shipped in ${count}: ${names.join(", ")}.`;
+}
+
 export default function StackGrid() {
 	const tools = toolsByLayer();
+	const [selectedKey, setSelectedKey] = useState<string | null>(null);
 	return (
 		<dl className="toolkit-grid">
 			{layerOrder
 				.filter((layer) => layer !== "ai")
-				.map((layer) => (
-					<div className="toolkit-group" key={layer}>
-						<dt>
-							<span className="toolkit-icon">
-								<Icon path={iconPaths[layer]} />
-							</span>
-							{layerMeta[layer].category}
-						</dt>
-						<dd>
-							{tools[layer].map((tool) => (
-								<span key={tool}>{tool}</span>
-							))}
-						</dd>
-					</div>
-				))}
+				.map((layer) => {
+					const selected = tools[layer].find(
+						(tool) => tool.key === selectedKey,
+					);
+					return (
+						<div
+							className={
+								selected ? "toolkit-group has-selection" : "toolkit-group"
+							}
+							key={layer}
+						>
+							<dt>
+								<span className="toolkit-icon">
+									<Icon path={iconPaths[layer]} />
+								</span>
+								{layerMeta[layer].category}
+							</dt>
+							<dd>
+								<div className="toolkit-chips">
+									{tools[layer].map((tool) => {
+										const pressed = tool.key === selectedKey;
+										return (
+											<button
+												type="button"
+												key={tool.key}
+												aria-pressed={pressed}
+												onClick={() =>
+													setSelectedKey(pressed ? null : tool.key)
+												}
+											>
+												{tool.label}
+											</button>
+										);
+									})}
+								</div>
+								<p className="toolkit-usage" aria-live="polite">
+									{selected
+										? usageText(selected.label, projectsUsing(selected.key))
+										: ""}
+								</p>
+							</dd>
+						</div>
+					);
+				})}
 			<div className="toolkit-ai">
 				<dt className="toolkit-ai-head">
 					<span className="toolkit-ai-icon">

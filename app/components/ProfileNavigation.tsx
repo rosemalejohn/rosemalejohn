@@ -7,8 +7,8 @@ import { useEffect, useState } from "react";
 const destinations = [
 	{ label: "Overview", href: "/" },
 	{ label: "Work", href: "/projects" },
-	{ label: "Experience", href: "/#experience" },
 	{ label: "About", href: "/#about" },
+	{ label: "Experience", href: "/#experience" },
 ];
 
 /** Home-page sections that have their own nav link. */

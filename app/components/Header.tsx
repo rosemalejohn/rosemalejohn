@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "./Arrow";
-import { LocalTime } from "./LocalTime";
 import { ProfileNavigation } from "./ProfileNavigation";
 
 export default function Header() {
@@ -31,7 +30,6 @@ export default function Header() {
 					</Link>
 					<ProfileNavigation />
 					<div className="header-actions">
-						<LocalTime />
 						<a href="mailto:rosemalejohn@gmail.com" className="header-contact">
 							Let’s talk <Arrow diagonal />
 						</a>

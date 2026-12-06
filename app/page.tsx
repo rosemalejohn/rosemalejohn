@@ -1,8 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "./components/Arrow";
+import { CopyEmail } from "./components/CopyEmail";
 import { ProjectExplorer } from "./components/ProjectExplorer";
 import Recommendations from "./components/Recommendations";
+import {
+	ScribbleArrow,
+	ScribbleBurst,
+	ScribbleUnderline,
+} from "./components/Scribbles";
 import SectionHeading from "./components/SectionHeading";
 import StackGrid from "./components/StackGrid";
 import Work from "./components/Work";
@@ -20,15 +26,12 @@ const socials = [
 // What the work is, not which tools did it; the Toolkit section covers tools.
 // Each item traces back to the resume-based roles and project stories.
 const capabilities = [
-	"REST APIs",
-	"Payments",
-	"Real-time voice",
-	"Marketplaces",
-	"AWS ops",
-	"Load testing",
-	"AI workflows",
-	"Code review",
-	"Mentoring",
+	{
+		area: "Build",
+		items: ["REST APIs", "Payments", "Real-time voice", "Marketplaces"],
+	},
+	{ area: "Run", items: ["AWS ops", "Load testing"] },
+	{ area: "Lead", items: ["AI workflows", "Code review", "Mentoring"] },
 ];
 
 export default function Home() {
@@ -36,11 +39,15 @@ export default function Home() {
 		<div className="page">
 			<section className="hero" aria-labelledby="intro-heading">
 				<div className="hero-copy">
-					<div className="hero-topline">
-						<span className="eyebrow">Engineering / Products / People</span>
-					</div>
 					<h1 id="intro-heading">
-						Applications. <em>Built end to end.</em>
+						Applications.{" "}
+						<em>
+							Built{" "}
+							<span className="scribbled">
+								end to end.
+								<ScribbleUnderline />
+							</span>
+						</em>
 					</h1>
 					<p className="hero-lead">
 						I’m Rosemale-John. I turn business ideas into reliable products
@@ -111,37 +118,7 @@ export default function Home() {
 					<p className="portrait-tag">Full-stack AI engineer</p>
 					<p className="portrait-badge">UTC+8</p>
 				</div>
-				<dl className="hero-stats">
-					<div>
-						<dt>Shipping software since</dt>
-						<dd>2016</dd>
-					</div>
-					<div>
-						<dt>Products in the archive</dt>
-						<dd>{projects.length}</dd>
-					</div>
-					<div>
-						<dt>Monthly users on Move With Us</dt>
-						<dd>300K+</dd>
-					</div>
-					<div>
-						<dt>Remote, overlapping AU &amp; SG</dt>
-						<dd>UTC+8</dd>
-					</div>
-				</dl>
 			</section>
-
-			<div className="ticker" aria-hidden="true">
-				<div className="ticker-track">
-					{[0, 1, 2, 3].map((copy) => (
-						<ul key={copy}>
-							{capabilities.map((capability) => (
-								<li key={capability}>{capability}</li>
-							))}
-						</ul>
-					))}
-				</div>
-			</div>
 
 			<section
 				id="work"
@@ -176,7 +153,14 @@ export default function Home() {
 				<div className="about-heading">
 					<p className="eyebrow">A little context</p>
 					<h2 id="about-heading">
-						Across the stack. <em>Alongside the team.</em>
+						Across the stack.{" "}
+						<em>
+							Alongside{" "}
+							<span className="scribbled">
+								the team.
+								<ScribbleBurst />
+							</span>
+						</em>
 					</h2>
 				</div>
 				<div className="about-copy">
@@ -189,6 +173,14 @@ export default function Home() {
 						code, supporting production, and building AI-assisted workflows for
 						the team.
 					</p>
+					<dl className="about-capabilities">
+						{capabilities.map(({ area, items }) => (
+							<div key={area}>
+								<dt>{area}</dt>
+								<dd>{items.join(" · ")}</dd>
+							</div>
+						))}
+					</dl>
 					<div className="about-meta">
 						<span>Philippines</span>
 						<span>Remote · Contract &amp; full-time</span>
@@ -231,7 +223,7 @@ export default function Home() {
 				<SectionHeading
 					id="toolkit-heading"
 					title="The toolkit"
-					description="Across interfaces, application logic, services, infrastructure, and AI tooling."
+					description="Select a tool to see which projects I shipped with it."
 				/>
 				<StackGrid />
 			</section>
@@ -255,9 +247,13 @@ export default function Home() {
 					Available for remote contract and full-time work, with working hours
 					that overlap Australia and Singapore.
 				</p>
-				<a href="mailto:rosemalejohn@gmail.com" className="contact-email">
-					rosemalejohn@gmail.com <Arrow diagonal />
-				</a>
+				<div className="contact-actions">
+					<ScribbleArrow />
+					<a href="mailto:rosemalejohn@gmail.com" className="contact-email">
+						rosemalejohn@gmail.com <Arrow diagonal />
+					</a>
+					<CopyEmail email="rosemalejohn@gmail.com" />
+				</div>
 			</section>
 		</div>
 	);

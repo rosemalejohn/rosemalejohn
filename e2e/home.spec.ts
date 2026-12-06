@@ -17,7 +17,9 @@ test("renders without console errors or hydration warnings", async ({
 	});
 	page.on("pageerror", (error) => errors.push(error.message));
 	await page.reload();
-	await expect(page.locator(".local-time time")).toHaveText(/^\d{2}:\d{2}$/);
+	// Hydration errors surface once the client bundle has loaded and run.
+	await page.waitForLoadState("networkidle");
+	await expect(page.locator(".local-time")).toHaveCount(0);
 	expect(errors).toEqual([]);
 });
 
@@ -45,12 +47,21 @@ test("hero carries the headline, intro, actions and sticker portrait", async ({
 	await expect(page.getByText("Open to work.")).toHaveCount(0);
 });
 
-test("capabilities ticker lists what I do, not tools", async ({ page }) => {
-	const ticker = page.locator(".ticker");
-	await expect(ticker).toBeVisible();
-	await expect(ticker).toHaveAttribute("aria-hidden", "true");
-	await expect(ticker.getByText("AI workflows").first()).toBeAttached();
-	await expect(ticker.getByText("Laravel")).toHaveCount(0);
+test("about lists capabilities (what I do, not tools) without a ticker", async ({
+	page,
+}) => {
+	await expect(page.locator(".ticker")).toHaveCount(0);
+	await expect(page.getByText("Engineering / Products / People")).toHaveCount(
+		0,
+	);
+	const capabilities = page.locator(".about-capabilities");
+	await expect(capabilities).toBeVisible();
+	for (const area of ["Build", "Run", "Lead"]) {
+		await expect(capabilities.getByText(area, { exact: true })).toBeVisible();
+	}
+	await expect(capabilities).toContainText("Real-time voice");
+	await expect(capabilities).toContainText("AI workflows");
+	await expect(capabilities).not.toContainText("Laravel");
 });
 
 test.describe("header navigation", () => {
@@ -59,8 +70,8 @@ test.describe("header navigation", () => {
 		for (const [name, href] of [
 			["Overview", "/"],
 			["Work", "/projects"],
-			["Experience", "/#experience"],
 			["About", "/#about"],
+			["Experience", "/#experience"],
 		]) {
 			await expect(
 				nav.getByRole("link", { name, exact: true }),
@@ -175,6 +186,30 @@ test("toolkit includes the AI tooling panel", async ({ page }) => {
 	}
 });
 
+test("toolkit tools reveal the projects that used them", async ({ page }) => {
+	const toolkit = page.locator("#toolkit");
+	const laravel = toolkit.getByRole("button", { name: "Laravel", exact: true });
+	await laravel.click();
+	await expect(laravel).toHaveAttribute("aria-pressed", "true");
+	await expect(
+		toolkit.getByText(/^Laravel shipped in \d+ projects: .*RedThread/),
+	).toBeVisible();
+});
+
+test("contact email can be copied", async ({ page, context }) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	const button = page.locator("#contact .contact-copy-button");
+	// A click before hydration does nothing, so retry until React has attached.
+	await expect(async () => {
+		await button.click();
+		await expect(button).toHaveText("Copied", { timeout: 500 });
+	}).toPass();
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+		"rosemalejohn@gmail.com",
+	);
+	await expect(button).toHaveText("Copy email", { timeout: 4000 });
+});
+
 test("contact block and footer links", async ({ page }) => {
 	await expect(
 		page.getByRole("heading", { name: "Let’s talk it through." }),
@@ -200,4 +235,19 @@ test("no horizontal overflow", async ({ page }) => {
 		() => document.documentElement.scrollWidth - window.innerWidth,
 	);
 	expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("nav lists About before Experience, matching the page order", async ({
+	page,
+}) => {
+	const nav = page.getByRole("navigation", { name: "Main navigation" });
+	await expect(nav.getByRole("link")).toHaveText([
+		"Overview",
+		"Work",
+		"About",
+		"Experience",
+	]);
+	const top = (id: string) =>
+		page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top);
+	expect(await top("about")).toBeLessThan(await top("experience"));
 });

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { type KeyboardEvent, useState } from "react";
 import { projectLogos } from "../data/logos";
 import { projectStories } from "../data/project-stories";
 import { linkLabel } from "../data/projects";
@@ -15,11 +15,41 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
 		projects.find((item) => item.name === selectedName) ?? projects[0];
 	if (!project) return null;
 	const story = projectStories[project.name];
+
+	// Arrow keys move through the list like a menu: select the neighbour and
+	// move focus to it, wrapping at either end. Home/End jump to the ends.
+	function onListKeyDown(event: KeyboardEvent<HTMLUListElement>) {
+		const keys = ["ArrowDown", "ArrowUp", "Home", "End"];
+		if (!keys.includes(event.key)) return;
+		event.preventDefault();
+		const current = projects.findIndex((item) => item.name === project?.name);
+		const last = projects.length - 1;
+		const next =
+			event.key === "Home"
+				? 0
+				: event.key === "End"
+					? last
+					: event.key === "ArrowDown"
+						? current === last
+							? 0
+							: current + 1
+						: current === 0
+							? last
+							: current - 1;
+		setSelectedName(projects[next].name);
+		event.currentTarget
+			.querySelectorAll<HTMLButtonElement>("button")
+			[next]?.focus();
+	}
 	return (
 		<div className="project-explorer">
 			<div className="explorer-choices">
 				<p className="explorer-label">Choose a product</p>
-				<ul className="explorer-projects" aria-label="Selected projects">
+				<ul
+					className="explorer-projects"
+					aria-label="Selected projects"
+					onKeyDown={onListKeyDown}
+				>
 					{projects.map((item) => (
 						<li
 							key={item.name}

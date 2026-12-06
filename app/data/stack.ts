@@ -162,13 +162,16 @@ export function layersOf(stack: string[] = []): Layer[] {
 }
 
 /**
- * Every tool grouped by the stratum it sits in, for the section diagram. Built
+ * Every tool grouped by the stratum it sits in, for the toolkit grid. Built
  * from the same map the seams read. Most tools here also appear on a project
  * seam; the ground layer additionally carries infrastructure (Docker, Laravel
  * Forge, Cloudflare) used across the work rather than tied to one project.
  */
-export function toolsByLayer(): Record<Layer, string[]> {
-	const grouped: Record<Layer, string[]> = {
+export function toolsByLayer(): Record<
+	Layer,
+	{ key: string; label: string }[]
+> {
+	const grouped: Record<Layer, { key: string; label: string }[]> = {
 		surface: [],
 		server: [],
 		services: [],
@@ -177,7 +180,7 @@ export function toolsByLayer(): Record<Layer, string[]> {
 	};
 
 	for (const [key, layer] of Object.entries(stackLayers)) {
-		grouped[layer].push(stackLabels[key] ?? key);
+		grouped[layer].push({ key, label: stackLabels[key] ?? key });
 	}
 
 	return grouped;
