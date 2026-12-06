@@ -367,20 +367,15 @@
 	pointer-events: none;
 }
 .hero::after {
-	/* Left-side texture behind the headline: a soft yellow glow, a dot matrix
-	   echoing the portrait's halftone, and faint rings echoing its circle.
-	   Masked to fade out well before the portrait. */
+	/* Left-side texture behind the headline: a soft yellow glow and a dot
+	   matrix echoing the portrait's halftone. Masked to fade out well before
+	   the portrait. */
 	content: "";
 	position: absolute;
 	inset: -160px calc(50% - 50vw) -40px;
 	z-index: -1;
 	background:
 		radial-gradient(34% 46% at 30% 54%, rgb(255 214 10 / 7%), transparent 70%),
-		repeating-radial-gradient(
-			circle at -4% 108%,
-			transparent 0 63px,
-			rgb(255 214 10 / 9%) 63px 64px
-		),
 		radial-gradient(circle, rgb(255 255 255 / 13%) 1px, transparent 1.4px) 0 0 /
 		24px 24px;
 	mask-image: radial-gradient(
