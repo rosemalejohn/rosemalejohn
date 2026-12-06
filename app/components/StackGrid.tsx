@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { projects } from "../data/projects";
-import { aiTools, layerMeta, layerOrder, toolsByLayer } from "../data/stack";
+import { aiTools, type Layer, layerMeta, toolsByLayer } from "../data/stack";
 
 const iconPaths = {
 	surface: "m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14",
@@ -49,7 +49,19 @@ function usageText(label: string, names: string[]): string {
 export default function StackGrid() {
 	const tools = toolsByLayer();
 	const [selectedKey, setSelectedKey] = useState<string | null>(null);
-	const layers = layerOrder;
+	// Display order, most relevant first. The masonry fills down its three
+	// columns, and this order lands them level: AI + Frontend, Backend +
+	// Integrations, DevOps + Testing + Automation. On phones it is simply the
+	// reading order.
+	const layers: Layer[] = [
+		"ai",
+		"surface",
+		"server",
+		"services",
+		"ground",
+		"testing",
+		"automation",
+	];
 	const selected = layers
 		.flatMap((layer) => tools[layer])
 		.find((tool) => tool.key === selectedKey);
@@ -69,6 +81,7 @@ export default function StackGrid() {
 								: "toolkit-row"
 						}
 						key={layer}
+						data-layer={layer}
 					>
 						<dt className="toolkit-row-head">
 							<span className="toolkit-icon">
@@ -143,7 +156,7 @@ export default function StackGrid() {
 						</span>
 					) : (
 						<span className="toolkit-readout-note">
-							Pick a tool above to trace it to the projects it shipped in. The
+							Pick a sticker to trace it to the projects it shipped in. The
 							small number is how many.
 						</span>
 					)}
