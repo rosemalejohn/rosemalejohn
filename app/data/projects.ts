@@ -11,7 +11,15 @@ export const projects: Project[] = [
 		description:
 			"Marketplace where Aussie families buy, sell, and pass on pre-loved kids' clothing.",
 		link: "https://app.shopmintie.com/",
-		stack: ["php", "stripe", "stripeconnect", "ably", "aws", "claudecode"],
+		stack: [
+			"typescript",
+			"php",
+			"stripe",
+			"stripeconnect",
+			"ably",
+			"aws",
+			"claudecode",
+		],
 	},
 	{
 		name: "HappyReno",
