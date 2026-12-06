@@ -58,9 +58,6 @@ export default function Home() {
 						<a href="mailto:rosemalejohn@gmail.com" className="button-primary">
 							Let’s work together <Arrow diagonal />
 						</a>
-						<a href="#work" className="button-ghost">
-							See the work <Arrow />
-						</a>
 					</div>
 				</div>
 				<div className="hero-portrait">
