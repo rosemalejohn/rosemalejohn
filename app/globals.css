@@ -333,7 +333,8 @@
 	   body background instead of beneath it. */
 	isolation: isolate;
 }
-.hero::before {
+.hero::before,
+.archive-introduction::before {
 	/* Faint blueprint grid fading out from the top-right: texture, not content. */
 	content: "";
 	position: absolute;
@@ -358,7 +359,8 @@
 	opacity: 0.6;
 	pointer-events: none;
 }
-.hero::after {
+.hero::after,
+.archive-introduction::after {
 	/* Left-side texture behind the headline: a soft yellow glow and a dot
 	   matrix echoing the portrait's halftone. Masked to fade out well before
 	   the portrait. */
@@ -1655,11 +1657,36 @@ html:has(.work-dialog[open]) {
 /* ---------- Contact ---------- */
 
 .contact {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
 	margin-top: clamp(72px, 9vw, 120px);
 	padding: clamp(32px, 6vw, 72px);
 	border-radius: 28px;
 	background: var(--yellow);
 	color: var(--on-yellow);
+}
+/* The hero's texture in ink on yellow: a line grid with dots on its
+   crossings, strongest in the empty right side and fading out behind the
+   copy so it never competes with the text. */
+.contact::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		radial-gradient(circle, rgb(10 10 10 / 22%) 1.2px, transparent 1.6px) -1px
+		-1px / 32px 32px,
+		linear-gradient(rgb(10 10 10 / 7%) 1px, transparent 1px) 0 0 / 32px 32px,
+		linear-gradient(90deg, rgb(10 10 10 / 7%) 1px, transparent 1px) 0 0 / 32px
+		32px;
+	mask-image: radial-gradient(
+		ellipse 75% 110% at 100% 50%,
+		#000 10%,
+		rgb(0 0 0 / 35%) 55%,
+		transparent 85%
+	);
 }
 .contact :focus-visible {
 	outline-color: var(--on-yellow);
@@ -1749,6 +1776,9 @@ html:has(.work-dialog[open]) {
 /* ---------- Archive ---------- */
 
 .archive-introduction {
+	/* Same texture layers as the homepage hero (shared ::before/::after). */
+	position: relative;
+	isolation: isolate;
 	padding-top: clamp(40px, 6vw, 80px);
 }
 .archive-back {
