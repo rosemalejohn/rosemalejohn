@@ -58,7 +58,7 @@ export function RevealOnScroll() {
 
 		const pending = Array.from(
 			document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR),
-		).filter((el) => !el.classList.contains("is-revealed"));
+		).filter((el) => !el.hasAttribute("data-revealed"));
 
 		const observer = new IntersectionObserver(
 			(entries) => {
@@ -75,7 +75,11 @@ export function RevealOnScroll() {
 						"--reveal-delay",
 						`${Math.min(index, MAX_STAGGER) * STAGGER_MS}ms`,
 					);
-					el.classList.add("is-revealed");
+					// An attribute, not a class: React rewrites className whenever
+					// a component's classes change (a toolkit row turning
+					// is-active), which would drop a class added here and hide
+					// the element again. React leaves attributes it never set.
+					el.setAttribute("data-revealed", "");
 					observer.unobserve(el);
 				});
 			},

@@ -188,6 +188,36 @@ test("toolkit tools reveal the projects that used them", async ({ page }) => {
 	).toBeVisible();
 });
 
+test.describe("with motion allowed", () => {
+	test.use({ reducedMotion: "no-preference" });
+
+	test("selecting a tool keeps revealed toolkit rows visible", async ({
+		page,
+	}) => {
+		// Regression: the reveal marker was a class, and React dropped it when a
+		// row's own classes changed (is-active), hiding the row again.
+		const toolkit = page.locator("#toolkit");
+		await toolkit.scrollIntoViewIfNeeded();
+		const laravel = toolkit.getByRole("button", {
+			name: "Laravel",
+			exact: true,
+		});
+		// `has` matches inside each row, so the inner locator can't start at #toolkit.
+		const row = toolkit.locator(".toolkit-row", {
+			has: page.getByRole("button", { name: "Laravel", exact: true }),
+		});
+		await expect(row).toHaveAttribute("data-revealed", "");
+
+		await laravel.click();
+		await expect(row).toHaveClass(/is-active/);
+		await expect(row).toHaveAttribute("data-revealed", "");
+		await expect
+			.poll(() => row.evaluate((el) => getComputedStyle(el).opacity))
+			.toBe("1");
+		await expect(toolkit.locator(".toolkit-readout")).toBeVisible();
+	});
+});
+
 test("contact email can be copied", async ({ page, context }) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	const button = page.locator("#contact .contact-copy-button");
