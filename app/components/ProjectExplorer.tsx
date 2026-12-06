@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { projectLogos } from "../data/logos";
 import { projectStories } from "../data/project-stories";
+import { linkLabel } from "../data/projects";
 import { stackNames } from "../data/stack";
 import type { Project } from "../types/Project";
 import { Arrow } from "./Arrow";
@@ -29,10 +31,10 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
 								aria-pressed={item.name === project.name}
 								onClick={() => setSelectedName(item.name)}
 							>
-								{projectStories[item.name] && (
+								{projectLogos[item.name] && (
 									<Image
 										className="explorer-choice-logo"
-										src={projectStories[item.name].logo}
+										src={projectLogos[item.name]}
 										alt=""
 										width={32}
 										height={32}
@@ -47,17 +49,23 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
 												"Product development")}
 									</small>
 								</span>
-							</button>
-							{item.link && (
-								<a
-									href={item.link}
-									target="_blank"
-									rel="noreferrer"
-									aria-label={`Visit ${item.name}`}
+								{/* Selects the product in the panel; the panel's own link
+								    is what leaves the site. */}
+								<svg
+									className="explorer-chevron"
+									aria-hidden="true"
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									strokeWidth="1.75"
+									strokeLinecap="round"
+									strokeLinejoin="round"
 								>
-									<Arrow diagonal />
-								</a>
-							)}
+									<path d="m9 6 6 6-6 6" />
+								</svg>
+							</button>
 						</li>
 					))}
 				</ul>
@@ -98,10 +106,10 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
 				key={project.name}
 			>
 				<div className="detail-heading">
-					{story && (
+					{projectLogos[project.name] && (
 						<Image
 							className="detail-logo"
-							src={story.logo}
+							src={projectLogos[project.name]}
 							alt=""
 							width={56}
 							height={56}
@@ -132,14 +140,16 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
 						))}
 					</dl>
 				)}
-				<div className="detail-stack">
-					<h4>Built with</h4>
-					<ul>
-						{stackNames(project.stack).map((tool) => (
-							<li key={tool}>{tool}</li>
-						))}
-					</ul>
-				</div>
+				{project.stack && project.stack.length > 0 && (
+					<div className="detail-stack">
+						<h4>Built with</h4>
+						<ul>
+							{stackNames(project.stack).map((tool) => (
+								<li key={tool}>{tool}</li>
+							))}
+						</ul>
+					</div>
+				)}
 				<div className="detail-footer">
 					<span>{story?.role ?? "Product development"}</span>
 					{project.link && (
@@ -149,7 +159,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
 							target="_blank"
 							rel="noreferrer"
 						>
-							Open project <Arrow diagonal />
+							{linkLabel(project.link)} <Arrow diagonal />
 						</a>
 					)}
 				</div>

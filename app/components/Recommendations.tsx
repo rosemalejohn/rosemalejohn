@@ -8,7 +8,7 @@ type Recommendation = {
 
 // Received recommendations, quoted verbatim. Kept as an array so more stack in
 // the same ruled rhythm as they arrive. The identity mark is the text monogram
-// the rest of the site uses, not a scraped avatar — same rule as Work rows.
+// the rest of the site uses, not a scraped avatar, same rule as Work rows.
 const recommendations: Recommendation[] = [
 	{
 		name: "Aurelia Jessica",

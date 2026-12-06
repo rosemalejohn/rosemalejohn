@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Geist, Source_Serif_4 } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import Footer from "./components/Footer";
@@ -11,26 +11,51 @@ const sans = Geist({
 	variable: "--font-sans",
 	display: "swap",
 });
-const display = Source_Serif_4({
+// Display face: Archivo's width axis lets headings run expanded and heavy
+// without loading a second family.
+const display = Archivo({
 	subsets: ["latin"],
-	weight: ["400", "500", "600"],
-	style: ["normal", "italic"],
+	axes: ["wdth"],
 	variable: "--font-display",
 	display: "swap",
 });
+const mono = Geist_Mono({
+	subsets: ["latin"],
+	variable: "--font-mono",
+	display: "swap",
+});
 
+const siteTitle = "Rosemale-John | Full-stack AI Engineer";
+// Kept under ~160 characters: WhatsApp, Messenger and iMessage truncate long
+// descriptions in link previews.
 const siteDescription: string =
-	"Rosemale-John is a full-stack engineer in the Philippines. Laravel and AWS underneath, Vue, Nuxt, React and Next on top. Shipping production products since 2016.";
+	"Full-stack AI engineer in the Philippines, turning business ideas into reliable products: marketplaces, booking platforms, and apps used by 300K+ people.";
 
+// The share image itself comes from app/opengraph-image.tsx (and
+// twitter-image.tsx); Next.js adds og:image with absolute URL, size and alt.
 export const metadata: Metadata = {
-	title: "Full-stack AI Engineer | Rosemale-John",
+	title: siteTitle,
 	description: siteDescription,
 	metadataBase: new URL("https://rosemalejohn.me/"),
+	alternates: { canonical: "/" },
 	openGraph: {
+		type: "website",
+		url: "/",
 		siteName: "Rosemale-John",
+		locale: "en_US",
+		title: siteTitle,
 		description: siteDescription,
-		images: ["/me.png"],
 	},
+	twitter: {
+		card: "summary_large_image",
+		title: siteTitle,
+		description: siteDescription,
+	},
+};
+
+export const viewport: Viewport = {
+	themeColor: "#0a0a0a",
+	colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -42,17 +67,16 @@ export default function RootLayout({
 		// next-themes sets `class` and `style` on <html> before hydration; React 19
 		// reports that as a mismatch without suppressHydrationWarning.
 		<html lang="en" suppressHydrationWarning>
-			<body className={`${sans.variable} ${display.variable} font-sans`}>
+			<body
+				className={`${sans.variable} ${display.variable} ${mono.variable} font-sans`}
+			>
 				<Providers>
 					<div className="site-shell">
 						<Header />
-
-						<div className="page-column">
-							<main id="main" tabIndex={-1}>
-								{children}
-							</main>
-							<Footer />
-						</div>
+						<main id="main" tabIndex={-1}>
+							{children}
+						</main>
+						<Footer />
 					</div>
 				</Providers>
 

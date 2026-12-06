@@ -15,6 +15,7 @@ pnpm test                                  # vitest in watch mode
 pnpm vitest run                            # single non-watch run (use this in CI/agent contexts)
 pnpm vitest run __tests__/page.test.tsx     # one file
 pnpm vitest run -t "home page should have social links"  # one test by name
+pnpm test:e2e                              # Playwright e2e (builds, then serves on :3100)
 ```
 
 `.npmrc` sets `public-hoist-pattern[]=*@nextui-org/*` — NextUI's Tailwind theme lives at
@@ -93,8 +94,13 @@ existing tests assert with `toBeDefined()`, `toHaveProperty()`, `not.toBeNull()`
 `__tests__/` mirroring `app/`. Client-only children are `vi.mock`ed out of server-component tests
 (`Work` in `page.test.tsx`, `ThemeSelector`/`HeaderDropdownMenu` in `Header.test.tsx`) because they
 depend on `next/navigation` and `next-themes`; keep that pattern and add `data-testid` to the real
-component when a test needs to find it. The `e2e/` directory exists but is empty — no e2e runner is
-configured.
+component when a test needs to find it.
+
+End-to-end tests are **Playwright** in `e2e/` (`pnpm test:e2e`), run against the production build on a
+desktop and a Pixel 7 project; `playwright.config.ts` builds first locally, while CI builds in an
+earlier step and only starts the server. `share-preview.spec.ts` guards the link-preview tags and
+images (absolute URLs, 1200×630 baseline JPEG under WhatsApp's ~300KB limit). Vitest excludes
+`e2e/**`. CI is `.github/workflows/ci.yml`: Biome, Vitest, build, then Playwright.
 
 Config lives in `vitest.config.mts` — the `.mts` extension is deliberate, so Vite's native config
 loader reads it as ESM instead of warning about ESM syntax in a CommonJS file.

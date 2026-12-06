@@ -1,23 +1,9 @@
 import Image from "next/image";
+import { projectLogos as logos } from "../data/logos";
 import { projectStories } from "../data/project-stories";
 import { stackNames } from "../data/stack";
 import type { Project } from "../types/Project";
 import { Arrow } from "./Arrow";
-
-const logos: Record<string, string> = {
-	RedThread: "/redthread.png",
-	TieBreak: "/tiebreak.png",
-	WeCollect: "/wecollect.png",
-	"Valued Business": "/valued.png",
-	"Move With Us": "/movewithus.png",
-	"F45 Training": "/f45.png",
-	"Naughty Talk": "/naughtytalk.PNG",
-	Mustard: "/mustard.png",
-	Archipelago: "/archipelago.png",
-	"Performance Wave": "/peoplewave.jpeg",
-	"First 100 Days": "/peoplewave.jpeg",
-	Concha: "/concha.png",
-};
 
 export default function ProjectRow({ project }: { project: Project }) {
 	const story = projectStories[project.name];
@@ -42,11 +28,13 @@ export default function ProjectRow({ project }: { project: Project }) {
 				</div>
 				{story && <p className="archive-project-category">{story.category}</p>}
 				<p className="project-description">{project.description}</p>
-				<ul className="project-technologies" aria-label="Technologies">
-					{stackNames(project.stack).map((tool) => (
-						<li key={tool}>{tool}</li>
-					))}
-				</ul>
+				{project.stack && project.stack.length > 0 && (
+					<ul className="project-technologies" aria-label="Technologies">
+						{stackNames(project.stack).map((tool) => (
+							<li key={tool}>{tool}</li>
+						))}
+					</ul>
+				)}
 			</div>
 			{project.link && <Arrow diagonal className="project-arrow" />}
 		</>

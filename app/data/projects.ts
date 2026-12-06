@@ -7,6 +7,14 @@ import type { Project } from "@/app/types/Project";
  */
 export const projects: Project[] = [
 	{
+		name: "Mintie",
+		description:
+			"Marketplace where Aussie families buy, sell, and pass on pre-loved kids' clothing.",
+		link: "https://app.shopmintie.com/",
+		stack: ["stripe", "stripeconnect", "ably", "aws"],
+		featured: true,
+	},
+	{
 		name: "RedThread",
 		description:
 			"Turns listening to music from a solo habit into a shared moment.",
@@ -117,3 +125,10 @@ export const projects: Project[] = [
 export const featuredProjects: Project[] = projects.filter(
 	(project) => project.featured,
 );
+
+/** Call-to-action label for a project's public link. */
+export function linkLabel(link: string): string {
+	return new URL(link).hostname === "apps.apple.com"
+		? "View in App Store"
+		: "View Website";
+}

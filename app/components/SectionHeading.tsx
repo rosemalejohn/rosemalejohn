@@ -1,26 +1,27 @@
+import type { ReactNode } from "react";
+
 /**
- * Section label, a rule, and a count. The count is always real data (how many
- * projects, how many roles) so the device carries information rather than
- * decorating the page.
+ * Section header: the heading, a one-line description, and an optional aside
+ * (a link or a date range) pinned to the right.
  */
 export default function SectionHeading({
-	label,
-	meta,
+	id,
+	title,
+	description,
+	aside,
 }: {
-	label: string;
-	meta?: string;
+	id: string;
+	title: string;
+	description?: string;
+	aside?: ReactNode;
 }) {
 	return (
-		<div className="flex items-center gap-5">
-			<h2 className="font-display font-condensed text-[13px] font-bold uppercase tracking-label text-ink">
-				{label}
-			</h2>
-			<span aria-hidden="true" className="h-px flex-1 bg-line" />
-			{meta && (
-				<span className="font-mono text-[11px] uppercase tracking-label text-muted">
-					{meta}
-				</span>
-			)}
+		<div className="section-heading">
+			<div className="section-title">
+				<h2 id={id}>{title}</h2>
+				{description && <p>{description}</p>}
+			</div>
+			{aside && <div className="section-aside">{aside}</div>}
 		</div>
 	);
 }

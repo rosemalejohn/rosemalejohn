@@ -121,10 +121,15 @@ export default function Work() {
 				<details className="career-entry" key={work.company} open={index === 0}>
 					<summary>
 						<span className="career-dates">
-							{work.from} — {work.to}
+							{work.from} – {work.to}
 						</span>
 						<span className="career-identity">
-							<strong>{work.company}</strong>
+							<strong>
+								{work.company}
+								{work.to === "Present" && (
+									<span className="career-now">Now</span>
+								)}
+							</strong>
 							<span>{work.role}</span>
 						</span>
 						<svg

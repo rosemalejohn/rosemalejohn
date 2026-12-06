@@ -14,17 +14,29 @@ afterEach(cleanup);
 test("shows the first product with its engineering contribution", () => {
 	render(<ProjectExplorer projects={featuredProjects} />);
 	const detail = screen.getByRole("region", { name: "Project details" });
+	expect(within(detail).getByRole("heading", { name: "Mintie" })).toBeDefined();
 	expect(
-		within(detail).getByRole("heading", { name: "RedThread" }),
+		within(detail).getByText(/Sole developer on the whole product/),
 	).toBeDefined();
+	expect(
+		within(detail)
+			.getByRole("link", { name: "View Website" })
+			.getAttribute("href"),
+	).toBe("https://app.shopmintie.com/");
+	expect(
+		screen
+			.getByRole("button", { name: "View Mintie" })
+			.getAttribute("aria-pressed"),
+	).toBe("true");
+});
+
+test("selecting a product shows its engineering contribution", () => {
+	render(<ProjectExplorer projects={featuredProjects} />);
+	fireEvent.click(screen.getByRole("button", { name: "View RedThread" }));
+	const detail = screen.getByRole("region", { name: "Project details" });
 	expect(
 		within(detail).getByText(/Integrated Apple MusicKit and LiveKit/),
 	).toBeDefined();
-	expect(
-		screen
-			.getByRole("button", { name: "View RedThread" })
-			.getAttribute("aria-pressed"),
-	).toBe("true");
 });
 
 test("selecting a product updates contribution, state, and destination together", () => {
@@ -37,12 +49,12 @@ test("selecting a product updates contribution, state, and destination together"
 	expect(within(detail).getByText(/300K\+ monthly active users/)).toBeDefined();
 	expect(
 		within(detail)
-			.getByRole("link", { name: "Open project" })
+			.getByRole("link", { name: "View in App Store" })
 			.getAttribute("href"),
 	).toBe("https://apps.apple.com/ph/app/move-with-us/id1523442465");
 	expect(
 		screen
-			.getByRole("button", { name: "View RedThread" })
+			.getByRole("button", { name: "View Mintie" })
 			.getAttribute("aria-pressed"),
 	).toBe("false");
 	expect(screen.getByRole("status").textContent).toContain("Move With Us");
@@ -59,13 +71,24 @@ test("phone chooser switches projects and preserves public destinations", () => 
 	).toBeDefined();
 	expect(
 		within(detail)
-			.getByRole("link", { name: "Open project" })
+			.getByRole("link", { name: "View Website" })
 			.getAttribute("href"),
 	).toBe("https://wecollect.com.au/");
+});
+
+test("product rows select in place instead of linking off-site", () => {
+	render(<ProjectExplorer projects={featuredProjects} />);
+	const list = screen.getByRole("list", { name: "Selected projects" });
+	// The only way out is the panel's link, labelled for where it goes.
+	expect(within(list).queryAllByRole("link")).toHaveLength(0);
 	for (const project of featuredProjects) {
+		fireEvent.click(
+			screen.getByRole("button", { name: `View ${project.name}` }),
+		);
+		const detail = screen.getByRole("region", { name: "Project details" });
 		expect(
-			screen
-				.getByRole("link", { name: `Visit ${project.name}` })
+			within(detail)
+				.getByRole("link", { name: /^View (Website|in App Store)$/ })
 				.getAttribute("href"),
 		).toBe(project.link);
 	}

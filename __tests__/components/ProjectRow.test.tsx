@@ -7,14 +7,18 @@ import { featuredProjects, projects } from "../../app/data/projects";
 afterEach(cleanup);
 
 test("archive includes the same contribution and focus as the overview for every featured product", () => {
+	// Only products with a sourced story carry a contribution panel.
+	const storied = featuredProjects.filter(
+		(project) => projectStories[project.name],
+	);
 	render(
 		<ul>
-			{featuredProjects.map((project) => (
+			{storied.map((project) => (
 				<ProjectRow key={project.name} project={project} />
 			))}
 		</ul>,
 	);
-	for (const project of featuredProjects) {
+	for (const project of storied) {
 		const story = projectStories[project.name];
 		const row = screen
 			.getByRole("heading", { name: project.name })

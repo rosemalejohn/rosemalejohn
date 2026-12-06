@@ -1,5 +1,4 @@
 type ProjectStory = {
-	logo: string;
 	category: string;
 	role: string;
 	contribution: string;
@@ -10,8 +9,33 @@ type ProjectStory = {
 // Contributions are grounded in the supplied resume. Product descriptions and
 // technology lists remain in projects.ts, shared with the public archive.
 export const projectStories: Record<string, ProjectStory> = {
+	Mintie: {
+		category: "Kids' fashion marketplace",
+		role: "Sole developer",
+		contribution:
+			"Sole developer on the whole product: built the frontend and APIs, integrated Stripe, Stripe Connect and Ably, and run the AWS infrastructure, including load testing.",
+		focus: [
+			{
+				title: "Frontend & APIs",
+				description: "The marketplace frontend and the APIs behind it.",
+			},
+			{
+				title: "Marketplace payments",
+				description:
+					"Stripe and Stripe Connect payment flows between buying and selling families.",
+			},
+			{
+				title: "Real-time features",
+				description: "Live marketplace updates built on Ably.",
+			},
+			{
+				title: "Infrastructure & performance",
+				description:
+					"AWS servers maintained in production, with load testing to validate performance.",
+			},
+		],
+	},
 	RedThread: {
-		logo: "/redthread.png",
 		category: "Social music & voice",
 		role: "Music & real-time voice integrations",
 		contribution:
@@ -30,7 +54,6 @@ export const projectStories: Record<string, ProjectStory> = {
 		],
 	},
 	TieBreak: {
-		logo: "/tiebreak.png",
 		category: "Tennis booking & community",
 		role: "Full-stack development",
 		contribution:
@@ -49,7 +72,6 @@ export const projectStories: Record<string, ProjectStory> = {
 		],
 	},
 	WeCollect: {
-		logo: "/wecollect.png",
 		category: "Collectibles marketplace",
 		role: "APIs, frontend & payments",
 		contribution:
@@ -67,7 +89,6 @@ export const projectStories: Record<string, ProjectStory> = {
 		],
 	},
 	"Valued Business": {
-		logo: "/valued.png",
 		category: "Business discovery & referrals",
 		role: "Platform development",
 		contribution:
@@ -86,7 +107,6 @@ export const projectStories: Record<string, ProjectStory> = {
 		],
 	},
 	"Move With Us": {
-		logo: "/movewithus.png",
 		category: "Fitness & nutrition",
 		role: "APIs & application features",
 		contribution:
