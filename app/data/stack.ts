@@ -10,36 +10,46 @@ const stackLabels: Record<string, string> = {
 	angular: "Angular",
 	aws: "AWS",
 	claudecode: "Claude Code",
+	claudedesign: "Claude Design",
 	cloudflare: "Cloudflare",
+	cloudinary: "Cloudinary",
 	codex: "OpenAI Codex",
+	cypress: "Cypress",
 	digitalocean: "DigitalOcean",
 	docker: "Docker",
 	filament: "Filament",
 	forge: "Laravel Forge",
 	googleapis: "Google APIs",
+	k6: "Grafana k6",
 	graphql: "GraphQL",
 	hermes: "Hermes Agent",
 	heroku: "Heroku",
 	hyperframes: "HyperFrames",
 	iap: "Google & Apple IAP",
 	javascript: "JavaScript",
+	klaviyo: "Klaviyo",
 	laravel: "Laravel",
+	laravelcloud: "Laravel Cloud",
 	livekit: "LiveKit",
 	mcp: "Custom MCP servers",
 	mongodb: "MongoDB",
 	musickit: "MusicKit",
+	n8n: "n8n",
 	mysql: "MySQL",
 	next: "Next.js",
 	node: "Node",
 	nuxt: "Nuxt",
 	onesignal: "OneSignal",
+	openrouter: "OpenRouter",
 	php: "PHP",
-	postgresql: "PostgreSQL",
+	playwright: "Playwright",
 	posthog: "PostHog",
 	primevue: "PrimeVue",
 	react: "React",
+	reactnative: "React Native",
 	redis: "Redis",
 	remotion: "Remotion",
+	rust: "Rust",
 	shadcn: "shadcn/ui",
 	stripe: "Stripe",
 	stripeconnect: "Stripe Connect",
@@ -49,6 +59,7 @@ const stackLabels: Record<string, string> = {
 	vue: "Vue",
 	vuetify: "Vuetify",
 	wordpress: "WordPress",
+	zapier: "Zapier",
 };
 
 export function stackNames(stack: string[] = []): string[] {
@@ -56,18 +67,27 @@ export function stackNames(stack: string[] = []): string[] {
 }
 
 /**
- * The four strata the whole site is cut into. Top to bottom, always in this
+ * The strata the whole site is cut into. Top to bottom, always in this
  * order; the order is the depth. Services sits below the backend: the band of
  * third-party providers the server reaches out into, above the ground it runs
  * on.
  */
-export type Layer = "surface" | "server" | "services" | "ground" | "ai";
+export type Layer =
+	| "surface"
+	| "server"
+	| "services"
+	| "testing"
+	| "ground"
+	| "automation"
+	| "ai";
 
 export const layerOrder: Layer[] = [
 	"surface",
 	"server",
 	"services",
+	"testing",
 	"ground",
+	"automation",
 	"ai",
 ];
 
@@ -79,6 +99,7 @@ export const layerOrder: Layer[] = [
 const stackLayers: Record<string, Layer> = {
 	react: "surface",
 	next: "surface",
+	reactnative: "surface",
 	typescript: "surface",
 	vue: "surface",
 	nuxt: "surface",
@@ -92,7 +113,7 @@ const stackLayers: Record<string, Layer> = {
 	laravel: "server",
 	php: "server",
 	node: "server",
-	postgresql: "server",
+	rust: "server",
 	mysql: "server",
 	redis: "server",
 	filament: "server",
@@ -105,20 +126,30 @@ const stackLayers: Record<string, Layer> = {
 	livekit: "services",
 	iap: "services",
 	onesignal: "services",
+	klaviyo: "services",
+	cloudinary: "services",
 	posthog: "services",
 	musickit: "services",
 	googleapis: "services",
 	agora: "services",
+	playwright: "testing",
+	cypress: "testing",
+	k6: "testing",
 	aws: "ground",
 	docker: "ground",
 	cloudflare: "ground",
 	forge: "ground",
+	laravelcloud: "ground",
 	digitalocean: "ground",
 	heroku: "ground",
+	zapier: "automation",
+	n8n: "automation",
 	claudecode: "ai",
 	codex: "ai",
+	claudedesign: "ai",
 	hermes: "ai",
 	mcp: "ai",
+	openrouter: "ai",
 	agentskills: "ai",
 	hyperframes: "ai",
 	remotion: "ai",
@@ -145,7 +176,17 @@ export const layerMeta: Record<
 		category: "Integrations",
 		caption: "What it plugs into",
 	},
+	testing: {
+		label: "Testing",
+		category: "Testing",
+		caption: "What proves it works",
+	},
 	ground: { label: "Ground", category: "DevOps", caption: "What it runs on" },
+	automation: {
+		label: "Automation",
+		category: "Automation",
+		caption: "What runs without me",
+	},
 	ai: {
 		label: "Agents",
 		category: "AI tooling",
@@ -175,7 +216,9 @@ export function toolsByLayer(): Record<
 		surface: [],
 		server: [],
 		services: [],
+		testing: [],
 		ground: [],
+		automation: [],
 		ai: [],
 	};
 
@@ -190,8 +233,10 @@ export function toolsByLayer(): Record<
 const aiToolNotes: Record<string, string> = {
 	claudecode: "Agentic coding in the terminal",
 	codex: "Agentic coding & code review",
+	claudedesign: "UI design & interactive prototypes",
 	hermes: "Autonomous, long-running agents",
 	mcp: "Connecting agents to real systems",
+	openrouter: "One API across many AI models",
 	agentskills: "Reusable team workflows",
 	hyperframes: "Video rendered from HTML",
 	remotion: "Programmatic video in React",

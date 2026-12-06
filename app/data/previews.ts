@@ -35,6 +35,15 @@ export const projectPreviews: Record<string, ProjectPreview> = {
 		mobile: "/work/mintie-mobile.jpg",
 		statusBar: "#100b08",
 	},
+	HappyReno: {
+		kind: "app",
+		tint: "#374cc7",
+		screens: [
+			"/work/happyreno-1.jpg",
+			"/work/happyreno-2.jpg",
+			"/work/happyreno-3.jpg",
+		],
+	},
 	RedThread: {
 		kind: "app",
 		tint: "#e9765c",

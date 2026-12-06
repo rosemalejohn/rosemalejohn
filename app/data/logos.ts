@@ -1,6 +1,7 @@
 /** Square product marks in public/, keyed by project name. */
 export const projectLogos: Record<string, string> = {
 	Mintie: "/mintie.png",
+	HappyReno: "/happyreno.png",
 	RedThread: "/redthread.png",
 	TieBreak: "/tiebreak.png",
 	WeCollect: "/wecollect.png",

@@ -11,21 +11,47 @@ export const projects: Project[] = [
 		description:
 			"Marketplace where Aussie families buy, sell, and pass on pre-loved kids' clothing.",
 		link: "https://app.shopmintie.com/",
-		stack: ["stripe", "stripeconnect", "ably", "aws"],
+		stack: ["php", "stripe", "stripeconnect", "ably", "aws", "claudecode"],
+	},
+	{
+		name: "HappyReno",
+		description:
+			"Renovation planner that keeps the budget, tasks, trades and files in one place.",
+		link: "https://apps.apple.com/ph/app/happy-reno/id6807767014",
+		stack: ["laravel", "php", "filament", "openrouter", "k6", "claudecode"],
 	},
 	{
 		name: "RedThread",
 		description:
 			"Turns listening to music from a solo habit into a shared moment.",
 		link: "https://apps.apple.com/ph/app/redthread/id6762317751",
-		stack: ["laravel", "filament", "livekit", "onesignal", "musickit", "aws"],
+		stack: [
+			"reactnative",
+			"laravel",
+			"php",
+			"filament",
+			"livekit",
+			"onesignal",
+			"musickit",
+			"k6",
+			"aws",
+			"claudecode",
+		],
 	},
 	{
 		name: "TieBreak",
 		description:
 			"Finds local tennis partners and organises singles or doubles matches.",
 		link: "https://apps.apple.com/ph/app/tiebreak/id6763960355",
-		stack: ["laravel", "filament", "googleapis", "posthog", "aws"],
+		stack: [
+			"laravel",
+			"php",
+			"filament",
+			"googleapis",
+			"posthog",
+			"aws",
+			"claudecode",
+		],
 	},
 	{
 		name: "WeCollect",
@@ -38,6 +64,7 @@ export const projects: Project[] = [
 			"tailwind",
 			"typescript",
 			"laravel",
+			"php",
 			"stripe",
 			"aws",
 		],
@@ -52,6 +79,7 @@ export const projects: Project[] = [
 			"nuxt",
 			"typescript",
 			"laravel",
+			"php",
 			"stripe",
 			"iap",
 			"ably",
@@ -63,50 +91,59 @@ export const projects: Project[] = [
 		description:
 			"Women's fitness app pairing science-based workouts with custom nutrition.",
 		link: "https://apps.apple.com/ph/app/move-with-us/id1523442465",
-		stack: ["vue", "nuxt", "laravel", "aws"],
+		stack: ["vue", "nuxt", "laravel", "php", "klaviyo", "cloudinary", "aws"],
 	},
 	{
 		name: "F45 Training",
 		description: "Functional training app for a global gym franchise.",
 		link: "https://f45training.com/",
-		stack: ["angular", "laravel", "heroku"],
+		stack: ["angular", "laravel", "php", "heroku"],
 	},
 	{
 		name: "Naughty Talk",
 		description: "Dating platform built for high traffic and fast matching.",
 		link: "https://naughtytalk.com/",
-		stack: ["react", "next", "tailwind", "typescript", "laravel", "aws"],
+		stack: [
+			"react",
+			"next",
+			"tailwind",
+			"typescript",
+			"laravel",
+			"php",
+			"aws",
+			"cloudflare",
+		],
 	},
 	{
 		name: "Mustard",
 		description: "Resource, training and ideas hub for student leaders.",
 		link: "https://mustardschools.app/",
-		stack: ["vue", "laravel", "digitalocean"],
+		stack: ["vue", "laravel", "php", "digitalocean"],
 	},
 	{
 		name: "Archipelago",
 		description:
 			"Site for a Brisbane architecture, urban design and landscape practice.",
 		link: "https://archipelago.com.au/",
-		stack: ["wordpress"],
+		stack: ["wordpress", "php"],
 	},
 	{
 		name: "Performance Wave",
 		description: "Continuous 360 degree performance reviews for growing teams.",
 		link: "https://www.linkedin.com/company/peoplewave/",
-		stack: ["vue", "laravel", "digitalocean"],
+		stack: ["vue", "laravel", "php", "digitalocean"],
 	},
 	{
 		name: "First 100 Days",
 		description:
 			"Employee onboarding tool that tracks a new hire's first days.",
 		link: "https://www.linkedin.com/company/peoplewave/",
-		stack: ["vue", "typescript", "laravel", "digitalocean"],
+		stack: ["vue", "typescript", "laravel", "php", "digitalocean"],
 	},
 	{
 		name: "Concha",
 		description: "Dating app. Built end to end, no longer public.",
-		stack: ["laravel", "digitalocean"],
+		stack: ["laravel", "php", "digitalocean"],
 	},
 	{
 		name: "Parkiee",
@@ -122,9 +159,9 @@ export const projects: Project[] = [
  */
 const featuredNames = [
 	"Mintie",
+	"HappyReno",
 	"RedThread",
 	"TieBreak",
-	"Mustard",
 	"Valued Business",
 	"Move With Us",
 ];

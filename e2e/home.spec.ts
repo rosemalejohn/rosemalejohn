@@ -163,7 +163,9 @@ test("toolkit includes the AI tooling panel", async ({ page }) => {
 		"Frontend",
 		"Backend",
 		"Integrations",
+		"Testing",
 		"DevOps",
+		"Automation",
 		"AI tooling",
 	]) {
 		await expect(toolkit.getByText(group, { exact: true })).toBeVisible();
@@ -171,10 +173,15 @@ test("toolkit includes the AI tooling panel", async ({ page }) => {
 	for (const tool of [
 		"Claude Code",
 		"OpenAI Codex",
+		"Claude Design",
 		"Custom MCP servers",
 		"Remotion",
 	]) {
-		await expect(toolkit.getByText(tool, { exact: true })).toBeVisible();
+		// By role, not text: chips linked to projects carry an aria-hidden count
+		// badge, so their visible text is e.g. "Claude Code4".
+		await expect(
+			toolkit.getByRole("button", { name: tool, exact: true }),
+		).toBeVisible();
 	}
 });
 

@@ -9,7 +9,9 @@ const iconPaths = {
 	server:
 		"M20 6c0 2-3.6 3-8 3S4 8 4 6s3.6-3 8-3 8 1 8 3ZM4 6v6c0 2 3.6 3 8 3s8-1 8-3V6M4 12v6c0 2 3.6 3 8 3s8-1 8-3v-6",
 	services: "M8 3v4m8-4v4M6 7h12v4a6 6 0 0 1-12 0V7Zm6 10v4",
+	testing: "M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Zm-3 9 2 2 4-4",
 	ground: "M4 4h16v6H4V4Zm0 10h16v6H4v-6Zm3-7h.01M7 17h.01M11 7h6m-6 10h6",
+	automation: "M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z",
 	ai: "M4 6.5 9.5 12 4 17.5M12 18h8",
 };
 
