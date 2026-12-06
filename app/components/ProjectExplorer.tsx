@@ -46,17 +46,39 @@ export function ProjectExplorer({
 	columns?: 2 | 3;
 }) {
 	const [openName, setOpenName] = useState<string | null>(null);
+	// Bumped on every open, so reopening the card whose content is still
+	// mounted (mid close animation) shows the dialog again.
+	const [openCount, setOpenCount] = useState(0);
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	const project = projects.find((item) => item.name === openName);
 	const story = project ? projectStories[project.name] : undefined;
 
 	useEffect(() => {
 		const dialog = dialogRef.current;
-		if (!dialog || !openName || dialog.open) return;
+		if (!dialog || !openName || openCount === 0 || dialog.open) return;
 		// jsdom has no showModal; the attribute is enough to render it there.
 		if (typeof dialog.showModal === "function") dialog.showModal();
 		else dialog.setAttribute("open", "");
-	}, [openName]);
+	}, [openName, openCount]);
+
+	function open(name: string) {
+		setOpenName(name);
+		setOpenCount((count) => count + 1);
+	}
+
+	// Keep the content mounted until the exit transition has played, so the
+	// dialog doesn't empty out while it fades. Skip if it was reopened.
+	function onClose() {
+		const dialog = dialogRef.current;
+		const running = dialog?.getAnimations?.({ subtree: true }) ?? [];
+		const clear = () => {
+			if (!dialogRef.current?.open) setOpenName(null);
+		};
+		if (running.length === 0) return clear();
+		Promise.allSettled(running.map((animation) => animation.finished)).then(
+			clear,
+		);
+	}
 
 	function close() {
 		const dialog = dialogRef.current;
@@ -111,7 +133,7 @@ export function ProjectExplorer({
 										className="work-open"
 										aria-haspopup="dialog"
 										aria-label={`View ${item.name} details`}
-										onClick={() => setOpenName(item.name)}
+										onClick={() => open(item.name)}
 									>
 										Details <Arrow />
 									</button>
@@ -127,7 +149,7 @@ export function ProjectExplorer({
 				ref={dialogRef}
 				className="work-dialog"
 				aria-labelledby="work-dialog-title"
-				onClose={() => setOpenName(null)}
+				onClose={onClose}
 				onClick={onDialogClick}
 			>
 				{project && (

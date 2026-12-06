@@ -816,8 +816,8 @@ html:has(.work-dialog[open]) {
 	cursor: pointer;
 }
 .work-dialog-close:hover {
-	background: var(--yellow);
-	color: var(--on-yellow);
+	background: rgb(30 30 30 / 82%);
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%);
 }
 
 .detail-body {
@@ -2112,16 +2112,6 @@ html:has(.work-dialog[open]) {
 		opacity: 0;
 	}
 }
-@keyframes detail-arrive {
-	from {
-		opacity: 0.6;
-		transform: translateY(6px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
 @keyframes disclosure-fade {
 	from {
 		opacity: 0;
@@ -2175,8 +2165,48 @@ html:has(.work-dialog[open]) {
 	.hero-portrait {
 		animation-delay: 120ms;
 	}
-	.work-dialog[open] .work-dialog-panel {
-		animation: detail-arrive 260ms ease-out;
+	/* Modal enters and leaves: closed values are the resting state, so the
+	   transition plays both ways. `overlay`/`display` stay discrete so the
+	   dialog remains in the top layer until the exit finishes. */
+	.work-dialog,
+	.work-dialog::backdrop {
+		transition:
+			opacity 180ms ease-in,
+			scale 180ms ease-in,
+			translate 180ms ease-in,
+			overlay 180ms ease-in allow-discrete,
+			display 180ms ease-in allow-discrete;
+	}
+	.work-dialog {
+		opacity: 0;
+		scale: 0.96;
+		translate: 0 16px;
+	}
+	.work-dialog::backdrop {
+		opacity: 0;
+	}
+	.work-dialog[open],
+	.work-dialog[open]::backdrop {
+		transition-duration: 320ms;
+		transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.work-dialog[open] {
+		opacity: 1;
+		scale: 1;
+		translate: 0 0;
+	}
+	.work-dialog[open]::backdrop {
+		opacity: 1;
+	}
+	@starting-style {
+		.work-dialog[open] {
+			opacity: 0;
+			scale: 0.96;
+			translate: 0 16px;
+		}
+		.work-dialog[open]::backdrop {
+			opacity: 0;
+		}
 	}
 	.work-dialog[open] :is(.preview-screen-0, .preview-screen-2, .preview-phone) {
 		animation: preview-fan 520ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
@@ -2368,6 +2398,24 @@ html:has(.work-dialog[open]) {
 	}
 	.toolkit-chips button:active {
 		transform: scale(0.96);
+	}
+	.work-dialog-close {
+		transition:
+			background 160ms,
+			box-shadow 160ms,
+			scale 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+	.work-dialog-close svg {
+		transition: rotate 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+	.work-dialog-close:hover {
+		scale: 1.06;
+	}
+	.work-dialog-close:hover svg {
+		rotate: 90deg;
+	}
+	.work-dialog-close:active {
+		scale: 0.96;
 	}
 }
 
