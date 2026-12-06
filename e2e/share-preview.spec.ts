@@ -7,7 +7,7 @@ import { type APIRequestContext, expect, test } from "@playwright/test";
  */
 test.skip(({ isMobile }) => isMobile, "Viewport-independent.");
 
-const SITE = "https://rosemalejohn.me";
+const SITE = "https://www.rosemalejohn.me";
 // WhatsApp drops preview images above roughly 300KB.
 const WHATSAPP_LIMIT = 300_000;
 

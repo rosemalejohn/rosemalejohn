@@ -36,7 +36,7 @@ const siteDescription: string =
 export const metadata: Metadata = {
 	title: siteTitle,
 	description: siteDescription,
-	metadataBase: new URL("https://rosemalejohn.me/"),
+	metadataBase: new URL("https://www.rosemalejohn.me/"),
 	alternates: { canonical: "/" },
 	openGraph: {
 		type: "website",
