@@ -222,14 +222,6 @@
 .identity-dot {
 	color: var(--yellow);
 }
-.identity-role {
-	margin-top: 3px;
-	font-family: var(--font-mono), ui-monospace, monospace;
-	font-size: 11px;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	color: var(--muted);
-}
 .identity:hover .identity-name {
 	color: var(--yellow);
 }
@@ -394,7 +386,7 @@
 }
 .hero-copy {
 	/* The headline scales with its own column, so the longest word
-	   ("APPLICATIONS.") always fits beside the portrait. */
+	   ("DEVELOPER.") always fits beside the portrait. */
 	container-type: inline-size;
 	min-width: 0;
 }
@@ -408,7 +400,7 @@
 	text-transform: uppercase;
 }
 .hero h1 {
-	font-size: clamp(2rem, 9.2cqi, 6.25rem);
+	font-size: clamp(2rem, 12cqi, 6.25rem);
 }
 .hero h1 em,
 .archive-introduction h1 em {
@@ -1837,9 +1829,6 @@ html:has(.work-dialog[open]) {
 	}
 	.about {
 		grid-template-columns: minmax(0, 1fr);
-	}
-	.identity-role {
-		display: none;
 	}
 }
 

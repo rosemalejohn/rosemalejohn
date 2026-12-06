@@ -1,8 +1,7 @@
 import { ImageResponse } from "next/og";
 import { asJpeg, brand, brandFonts, portraitDataUrl } from "./lib/brand-image";
 
-export const alt =
-	"Rosemale-John, full-stack AI engineer. Applications. Built end to end.";
+export const alt = "Rosemale-John, AI-native developer.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/jpeg";
 
@@ -55,11 +54,6 @@ export default async function OpenGraphImage() {
 							ROSEMALE-JOHN
 							<span style={{ color: brand.yellow }}>.</span>
 						</span>
-						<span
-							style={{ fontSize: 18, color: brand.muted, letterSpacing: 2 }}
-						>
-							FULL-STACK AI ENGINEER
-						</span>
 					</div>
 					<div
 						style={{
@@ -67,14 +61,13 @@ export default async function OpenGraphImage() {
 							flexDirection: "column",
 							marginTop: 28,
 							fontFamily: "Archivo Black",
-							fontSize: 74,
+							fontSize: 86,
 							lineHeight: 0.95,
 							letterSpacing: -2,
 						}}
 					>
-						<span>APPLICATIONS.</span>
-						<span style={{ color: brand.yellow }}>BUILT END</span>
-						<span style={{ color: brand.yellow }}>TO END.</span>
+						<span>AI-NATIVE</span>
+						<span style={{ color: brand.yellow }}>DEVELOPER.</span>
 					</div>
 					<div
 						style={{

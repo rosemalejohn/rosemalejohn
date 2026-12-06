@@ -25,7 +25,6 @@ export default function Header() {
 							<span className="identity-name">
 								Rosemale-John<span className="identity-dot">.</span>
 							</span>
-							<span className="identity-role">Full-stack AI engineer</span>
 						</span>
 					</Link>
 					<ProfileNavigation />

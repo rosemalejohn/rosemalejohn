@@ -26,11 +26,11 @@ const mono = Geist_Mono({
 	display: "swap",
 });
 
-const siteTitle = "Rosemale-John | Full-stack AI Engineer";
+const siteTitle = "Rosemale-John | AI-native Developer";
 // Kept under ~160 characters: WhatsApp, Messenger and iMessage truncate long
 // descriptions in link previews.
 const siteDescription: string =
-	"Full-stack AI engineer in the Philippines, turning business ideas into reliable products: marketplaces, booking platforms, and apps used by 300K+ people.";
+	"AI-native developer in the Philippines, turning business ideas into reliable products: marketplaces, booking platforms, and apps used by 300K+ people.";
 
 // The share image itself comes from app/opengraph-image.tsx (and
 // twitter-image.tsx); Next.js adds og:image with absolute URL, size and alt.

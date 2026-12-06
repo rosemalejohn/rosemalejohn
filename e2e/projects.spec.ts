@@ -62,6 +62,6 @@ test("Projects is the active nav item and the back link returns home", async ({
 	await page.getByRole("link", { name: "Back to home" }).click();
 	await expect(page).toHaveURL(/\/$/);
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-		/Applications\./,
+		/AI-native developer\./,
 	);
 });

@@ -1,6 +1,6 @@
 <p align="center">
 <a href="https://www.rosemalejohn.me">
-  <img src="https://www.rosemalejohn.me/opengraph-image" alt="Rosemale-John, full-stack AI engineer. Applications. Built end to end." width="100%" />
+  <img src="https://www.rosemalejohn.me/opengraph-image" alt="Rosemale-John, AI-native developer." width="100%" />
 </a>
 </p>
 

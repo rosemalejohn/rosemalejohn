@@ -16,7 +16,7 @@ test("home page should have necessary text", () => {
 	expect(
 		screen.getByRole("heading", {
 			level: 1,
-			name: "Applications. Built end to end.",
+			name: "AI-native developer.",
 		}),
 	).toBeDefined();
 	expect(screen.queryByText("Open to work.")).toBeNull();

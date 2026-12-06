@@ -32,7 +32,7 @@ test("hero carries the headline, intro, actions and sticker portrait", async ({
 	await expect(
 		page.getByRole("heading", {
 			level: 1,
-			name: "Applications. Built end to end.",
+			name: "AI-native developer.",
 		}),
 	).toBeVisible();
 	await expect(

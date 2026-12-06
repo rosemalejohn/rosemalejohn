@@ -40,11 +40,10 @@ export default function Home() {
 			<section className="hero" aria-labelledby="intro-heading">
 				<div className="hero-copy">
 					<h1 id="intro-heading">
-						Applications.{" "}
+						AI-native{" "}
 						<em>
-							Built{" "}
 							<span className="scribbled">
-								end to end.
+								developer.
 								<ScribbleUnderline />
 							</span>
 						</em>
