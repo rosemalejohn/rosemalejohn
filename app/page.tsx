@@ -107,7 +107,7 @@ export default function Home() {
 					<span className="portrait-bubble" aria-hidden="true">
 						Hi there!
 					</span>
-					<p className="portrait-tag">Full-stack AI engineer</p>
+					<p className="portrait-tag">Building since 2016</p>
 					<p className="portrait-badge">UTC+8</p>
 				</div>
 			</section>
