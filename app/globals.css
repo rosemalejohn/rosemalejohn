@@ -2044,6 +2044,38 @@ html:has(.work-dialog[open]) {
 	}
 }
 
+/* Scroll reveal: elements rise in the first time they enter the viewport.
+   `reveal-ready` is set before paint only when motion is allowed and JS runs
+   (see RevealOnScroll.tsx, which lists the same selectors); without it,
+   everything is simply visible. Animation rather than transition so it never
+   fights the cards' own hover transitions. */
+.reveal-ready
+:is(
+	.section-heading,
+	.work-card,
+	.work-more,
+	.about-heading,
+	.about-copy,
+	.toolkit-row,
+	.toolkit-readout,
+	.career-entry,
+	.recommendation,
+	.contact,
+	.index-heading
+):not(.is-revealed) {
+	opacity: 0;
+}
+.reveal-ready .is-revealed {
+	animation: reveal 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms)
+		backwards;
+}
+@keyframes reveal {
+	from {
+		opacity: 0;
+		translate: 0 28px;
+	}
+}
+
 @keyframes rise {
 	from {
 		opacity: 0;

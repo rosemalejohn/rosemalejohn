@@ -4,6 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
+import { RevealOnScroll, revealBootScript } from "./components/RevealOnScroll";
 import { Providers } from "./providers";
 
 const sans = Geist({
@@ -67,6 +68,15 @@ export default function RootLayout({
 		// next-themes sets `class` and `style` on <html> before hydration; React 19
 		// reports that as a mismatch without suppressHydrationWarning.
 		<html lang="en" suppressHydrationWarning>
+			<head>
+				{/* Before first paint, so revealable content starts hidden instead
+				    of flashing in and then out. Adds a class to <html>, which
+				    suppressHydrationWarning above already covers. */}
+				<script
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: static string we own; must run before paint.
+					dangerouslySetInnerHTML={{ __html: revealBootScript }}
+				/>
+			</head>
 			<body
 				className={`${sans.variable} ${display.variable} ${mono.variable} font-sans`}
 			>
@@ -80,6 +90,7 @@ export default function RootLayout({
 					</div>
 				</Providers>
 
+				<RevealOnScroll />
 				<Analytics />
 			</body>
 		</html>
