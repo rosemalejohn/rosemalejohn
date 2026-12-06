@@ -9,7 +9,7 @@ beforeAll(() => {
 test("header should have navigation links", () => {
 	const links = {
 		"Rosemale-John home": "/",
-		Work: "/#work",
+		Projects: "/#work",
 		About: "/#about",
 		"Let’s talk": "mailto:rosemalejohn@gmail.com",
 	};

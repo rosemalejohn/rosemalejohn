@@ -71,7 +71,7 @@ test.describe("header navigation", () => {
 	test("keeps every destination and the contact action", async ({ page }) => {
 		const nav = page.getByRole("navigation", { name: "Main navigation" });
 		for (const [name, href] of [
-			["Work", "/#work"],
+			["Projects", "/#work"],
 			["About", "/#about"],
 			["Experience", "/#experience"],
 		]) {
@@ -100,9 +100,9 @@ test.describe("header navigation", () => {
 			"location",
 		);
 
-		await link("Work").click();
+		await link("Projects").click();
 		await expect(page).toHaveURL(/\/#work$/);
-		await expect(link("Work")).toHaveAttribute("aria-current", "location");
+		await expect(link("Projects")).toHaveAttribute("aria-current", "location");
 
 		await link("About").click();
 		await expect(link("About")).toHaveAttribute("aria-current", "location");
@@ -234,7 +234,7 @@ test("nav lists About before Experience, matching the page order", async ({
 }) => {
 	const nav = page.getByRole("navigation", { name: "Main navigation" });
 	await expect(nav.getByRole("link")).toHaveText([
-		"Work",
+		"Projects",
 		"About",
 		"Experience",
 	]);

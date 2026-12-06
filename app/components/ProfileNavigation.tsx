@@ -6,10 +6,10 @@ import { useEffect, useState } from "react";
 
 /**
  * Every item scrolls to a home-page section. `alsoOn` marks the item current on
- * a page of its own, so Work stays highlighted on the full /projects archive.
+ * a page of its own, so Projects stays highlighted on the full /projects archive.
  */
 const destinations: { label: string; href: string; alsoOn?: string }[] = [
-	{ label: "Work", href: "/#work", alsoOn: "/projects" },
+	{ label: "Projects", href: "/#work", alsoOn: "/projects" },
 	{ label: "About", href: "/#about" },
 	{ label: "Experience", href: "/#experience" },
 ];

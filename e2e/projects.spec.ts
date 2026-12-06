@@ -52,12 +52,12 @@ test("every project opens its details in a modal", async ({ page }) => {
 	await expect(dialog).toBeHidden();
 });
 
-test("Work is the active nav item and the back link returns home", async ({
+test("Projects is the active nav item and the back link returns home", async ({
 	page,
 }) => {
 	const nav = page.getByRole("navigation", { name: "Main navigation" });
 	await expect(
-		nav.getByRole("link", { name: "Work", exact: true }),
+		nav.getByRole("link", { name: "Projects", exact: true }),
 	).toHaveAttribute("aria-current", "page");
 	await page.getByRole("link", { name: "Back to home" }).click();
 	await expect(page).toHaveURL(/\/$/);

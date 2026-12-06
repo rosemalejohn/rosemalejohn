@@ -34,7 +34,7 @@ test("nothing is active at the top of the home page", () => {
 	section("about", 1000, 1800);
 	render(<ProfileNavigation />);
 	expect(screen.queryByRole("link", { name: "Overview" })).toBeNull();
-	expect(current("Work")).toBeNull();
+	expect(current("Projects")).toBeNull();
 	expect(current("Experience")).toBeNull();
 	expect(current("About")).toBeNull();
 });
