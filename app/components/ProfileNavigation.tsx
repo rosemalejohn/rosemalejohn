@@ -4,9 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const destinations = [
-	{ label: "Overview", href: "/" },
-	{ label: "Work", href: "/projects" },
+/**
+ * Every item scrolls to a home-page section. `alsoOn` marks the item current on
+ * a page of its own, so Work stays highlighted on the full /projects archive.
+ */
+const destinations: { label: string; href: string; alsoOn?: string }[] = [
+	{ label: "Work", href: "/#work", alsoOn: "/projects" },
 	{ label: "About", href: "/#about" },
 	{ label: "Experience", href: "/#experience" },
 ];
@@ -21,7 +24,7 @@ const HEADER_OFFSET = 120;
 
 /**
  * The section currently under the header, or null when none of the linked
- * sections is (the hero, the work explorer, the toolkit…). Pathname alone
+ * sections is (the hero, the toolkit…). Pathname alone
  * can't tell "/#about" from "/", so this follows the scroll position — which
  * covers both clicking a link and scrolling there by hand.
  */
@@ -65,7 +68,11 @@ export function ProfileNavigation() {
 	const onHome = pathname === "/";
 	const section = useActiveSection(onHome);
 
-	const currentFor = (href: string): "page" | "location" | undefined => {
+	const currentFor = (
+		href: string,
+		alsoOn?: string,
+	): "page" | "location" | undefined => {
+		if (alsoOn && pathname.startsWith(alsoOn)) return "page";
 		const [path, hash] = href.split("#");
 		if (hash) return onHome && section === hash ? "location" : undefined;
 		if (path === "/") return onHome && section === null ? "page" : undefined;
@@ -74,12 +81,12 @@ export function ProfileNavigation() {
 
 	return (
 		<nav aria-label="Main navigation" className="site-nav">
-			{destinations.map(({ label, href }) => (
+			{destinations.map(({ label, href, alsoOn }) => (
 				<Link
 					key={href}
 					href={href}
 					className="nav-link"
-					aria-current={currentFor(href)}
+					aria-current={currentFor(href, alsoOn)}
 				>
 					{label}
 				</Link>

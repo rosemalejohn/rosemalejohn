@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Arrow } from "@/app/components/Arrow";
+import { ProjectExplorer } from "@/app/components/ProjectExplorer";
 import { projects } from "@/app/data/projects";
-import ProjectList from "./components/ProjectList";
 
 const title = "Projects | Rosemale-John";
 const description = `${projects.length} products, from marketplaces to fitness and social apps, with my contribution and the technologies behind each.`;
@@ -31,7 +31,7 @@ export default function Projects() {
 				aria-labelledby="archive-heading"
 			>
 				<Link href="/" className="text-link archive-back">
-					<Arrow className="arrow-back" /> Back to overview
+					<Arrow className="arrow-back" /> Back to home
 				</Link>
 				<p className="eyebrow">
 					Product development / {projects.length} projects
@@ -48,9 +48,9 @@ export default function Projects() {
 			<section className="archive-index" aria-label="All projects">
 				<div className="index-heading">
 					<h2>Project index</h2>
-					<span>Newest first · Public links where available</span>
+					<span>Newest first · Open a project for the details</span>
 				</div>
-				<ProjectList />
+				<ProjectExplorer projects={projects} columns={3} />
 			</section>
 			<section className="contact contact-compact" aria-label="Contact">
 				<p className="contact-eyebrow">Have something in mind?</p>

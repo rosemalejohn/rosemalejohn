@@ -17,8 +17,8 @@ function Icon({ path }: { path: string }) {
 	return (
 		<svg
 			aria-hidden="true"
-			width="22"
-			height="22"
+			width="20"
+			height="20"
 			viewBox="0 0 24 24"
 			fill="none"
 			stroke="currentColor"
@@ -31,11 +31,9 @@ function Icon({ path }: { path: string }) {
 	);
 }
 
-/** Names of the projects whose recorded stack includes this tool. */
-function projectsUsing(key: string): string[] {
-	return projects
-		.filter((project) => project.stack?.includes(key))
-		.map((project) => project.name);
+/** The projects whose recorded stack includes this tool. */
+function projectsUsing(key: string) {
+	return projects.filter((project) => project.stack?.includes(key));
 }
 
 function usageText(label: string, names: string[]): string {
@@ -49,75 +47,106 @@ function usageText(label: string, names: string[]): string {
 export default function StackGrid() {
 	const tools = toolsByLayer();
 	const [selectedKey, setSelectedKey] = useState<string | null>(null);
+	const layers = layerOrder;
+	const selected = layers
+		.flatMap((layer) => tools[layer])
+		.find((tool) => tool.key === selectedKey);
+	const used = selected ? projectsUsing(selected.key) : [];
+	const note = selected
+		? aiTools().find((tool) => tool.name === selected.label)?.note
+		: undefined;
+
 	return (
-		<dl className="toolkit-grid">
-			{layerOrder
-				.filter((layer) => layer !== "ai")
-				.map((layer) => {
-					const selected = tools[layer].find(
-						(tool) => tool.key === selectedKey,
-					);
-					return (
-						<div
-							className={
-								selected ? "toolkit-group has-selection" : "toolkit-group"
-							}
-							key={layer}
-						>
-							<dt>
-								<span className="toolkit-icon">
-									<Icon path={iconPaths[layer]} />
+		<div className="toolkit">
+			<dl className="toolkit-index">
+				{layers.map((layer) => (
+					<div
+						className={
+							selected && tools[layer].includes(selected)
+								? "toolkit-row is-active"
+								: "toolkit-row"
+						}
+						key={layer}
+					>
+						<dt className="toolkit-row-head">
+							<span className="toolkit-icon">
+								<Icon path={iconPaths[layer]} />
+							</span>
+							<span className="toolkit-name">
+								<span className="toolkit-title">
+									{layerMeta[layer].category}
 								</span>
-								{layerMeta[layer].category}
-							</dt>
-							<dd>
-								<div className="toolkit-chips">
-									{tools[layer].map((tool) => {
-										const pressed = tool.key === selectedKey;
-										return (
-											<button
-												type="button"
-												key={tool.key}
-												aria-pressed={pressed}
-												onClick={() =>
-													setSelectedKey(pressed ? null : tool.key)
-												}
-											>
-												{tool.label}
-											</button>
-										);
-									})}
-								</div>
-								<p className="toolkit-usage" aria-live="polite">
-									{selected
-										? usageText(selected.label, projectsUsing(selected.key))
-										: ""}
-								</p>
-							</dd>
-						</div>
-					);
-				})}
-			<div className="toolkit-ai">
-				<dt className="toolkit-ai-head">
-					<span className="toolkit-ai-icon">
-						<Icon path={iconPaths.ai} />
-					</span>
-					<span className="toolkit-ai-title">{layerMeta.ai.category}</span>
-					<span className="toolkit-ai-caption">
-						Agents, protocols, and media pipelines I use daily.
-					</span>
-				</dt>
-				<dd>
-					<ul className="toolkit-ai-list">
-						{aiTools().map((tool) => (
-							<li key={tool.name}>
-								<strong>{tool.name}</strong>
-								<span>{tool.note}</span>
-							</li>
-						))}
-					</ul>
-				</dd>
+								<span className="toolkit-caption">
+									{layerMeta[layer].caption}
+								</span>
+							</span>
+						</dt>
+						<dd className="toolkit-chips">
+							{tools[layer].map((tool) => {
+								const pressed = tool.key === selectedKey;
+								const count = projectsUsing(tool.key).length;
+								return (
+									<button
+										type="button"
+										key={tool.key}
+										aria-pressed={pressed}
+										onClick={() => setSelectedKey(pressed ? null : tool.key)}
+									>
+										{tool.label}
+										{count > 0 && (
+											<span className="toolkit-count" aria-hidden="true">
+												{count}
+											</span>
+										)}
+									</button>
+								);
+							})}
+						</dd>
+					</div>
+				))}
+			</dl>
+
+			<div className={selected ? "toolkit-readout is-live" : "toolkit-readout"}>
+				<span className="toolkit-readout-label" aria-hidden="true">
+					{!selected
+						? "Readout"
+						: used.length > 0
+							? "Shipped with"
+							: "Used for"}
+				</span>
+				<p className="toolkit-usage" aria-live="polite">
+					{selected ? (
+						<span className="sr-only">
+							{usageText(
+								selected.label,
+								used.map((project) => project.name),
+							)}
+						</span>
+					) : null}
+					{selected ? (
+						<span className="toolkit-readout-body" aria-hidden="true">
+							<strong>{selected.label}</strong>
+							{used.length === 0 ? (
+								<span className="toolkit-readout-note">
+									{note ??
+										"Infrastructure used across the work, not tied to one product."}
+								</span>
+							) : (
+								<span className="toolkit-readout-projects">
+									{used.map((project) => (
+										<span key={project.name}>{project.name}</span>
+									))}
+								</span>
+							)}
+						</span>
+					) : (
+						<span className="toolkit-readout-note">
+							Pick a tool above to trace it to the projects it shipped in. The
+							small number is how many.
+						</span>
+					)}
+				</p>
 			</div>
-		</dl>
+		</div>
 	);
 }

@@ -12,7 +12,7 @@ import {
 import SectionHeading from "./components/SectionHeading";
 import StackGrid from "./components/StackGrid";
 import Work from "./components/Work";
-import { featuredProjects, projects } from "./data/projects";
+import { featuredProjects } from "./data/projects";
 
 const socials = [
 	{ name: "Github", label: "GitHub", href: "https://github.com/rosemalejohn" },
@@ -127,22 +127,15 @@ export default function Home() {
 			>
 				<SectionHeading
 					id="work-heading"
-					title="Inside the work"
-					description="Select a product to explore my contribution."
-					aside={
-						<Link href="/projects" className="text-link">
-							All {projects.length} projects <Arrow />
-						</Link>
-					}
+					title="My projects"
+					description="Open a product to see what I built and how."
 				/>
-				<ProjectExplorer projects={featuredProjects} />
-				<p className="work-footnote">
-					Also contributed to{" "}
-					<a href="https://f45training.com/" target="_blank" rel="noreferrer">
-						F45 Training <Arrow diagonal />
-					</a>{" "}
-					and other products across fitness, commerce, and community.
-				</p>
+				<ProjectExplorer projects={featuredProjects} columns={3} />
+				<div className="work-more">
+					<Link href="/projects" className="button-primary">
+						View all projects <Arrow />
+					</Link>
+				</div>
 			</section>
 
 			<section

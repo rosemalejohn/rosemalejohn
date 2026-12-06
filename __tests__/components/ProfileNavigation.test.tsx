@@ -29,11 +29,12 @@ function scroll() {
 const current = (name: string) =>
 	screen.getByRole("link", { name }).getAttribute("aria-current");
 
-test("overview is active at the top of the home page", () => {
+test("nothing is active at the top of the home page", () => {
 	section("experience", 2000, 3000);
 	section("about", 1000, 1800);
 	render(<ProfileNavigation />);
-	expect(current("Overview")).toBe("page");
+	expect(screen.queryByRole("link", { name: "Overview" })).toBeNull();
+	expect(current("Work")).toBeNull();
 	expect(current("Experience")).toBeNull();
 	expect(current("About")).toBeNull();
 });
@@ -48,7 +49,6 @@ test("experience and about become active when their section is in view", async (
 	about.getBoundingClientRect = () => ({ top: -900, bottom: -100 }) as DOMRect;
 	await scroll();
 	expect(current("Experience")).toBe("location");
-	expect(current("Overview")).toBeNull();
 
 	experience.getBoundingClientRect = () =>
 		({ top: 900, bottom: 1800 }) as DOMRect;

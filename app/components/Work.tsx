@@ -117,8 +117,8 @@ const works: Role[] = [
 export default function Work() {
 	return (
 		<div className="career-accordion">
-			{works.map((work, index) => (
-				<details className="career-entry" key={work.company} open={index === 0}>
+			{works.map((work) => (
+				<details className="career-entry" key={work.company}>
 					<summary>
 						<span className="career-dates">
 							{work.from} – {work.to}

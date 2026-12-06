@@ -17,8 +17,11 @@ test("renders without console errors or hydration warnings", async ({
 	});
 	page.on("pageerror", (error) => errors.push(error.message));
 	await page.reload();
-	// Hydration errors surface once the client bundle has loaded and run.
-	await page.waitForLoadState("networkidle");
+	// Hydration errors surface once the client bundle has loaded and run, which
+	// \`load\` guarantees. Not "networkidle": a cold image optimizer serving the
+	// work previews to parallel workers can keep the network busy past the
+	// timeout without anything being wrong.
+	await page.waitForLoadState("load");
 	await expect(page.locator(".local-time")).toHaveCount(0);
 	expect(errors).toEqual([]);
 });
@@ -68,8 +71,7 @@ test.describe("header navigation", () => {
 	test("keeps every destination and the contact action", async ({ page }) => {
 		const nav = page.getByRole("navigation", { name: "Main navigation" });
 		for (const [name, href] of [
-			["Overview", "/"],
-			["Work", "/projects"],
+			["Work", "/#work"],
 			["About", "/#about"],
 			["Experience", "/#experience"],
 		]) {
@@ -88,75 +90,65 @@ test.describe("header navigation", () => {
 		const nav = page.getByRole("navigation", { name: "Main navigation" });
 		const link = (name: string) => nav.getByRole("link", { name, exact: true });
 
-		await expect(link("Overview")).toHaveAttribute("aria-current", "page");
+		await expect(
+			nav.getByRole("link", { name: "Overview", exact: true }),
+		).toHaveCount(0);
 
 		await link("Experience").click();
 		await expect(link("Experience")).toHaveAttribute(
 			"aria-current",
 			"location",
 		);
-		await expect(link("Overview")).not.toHaveAttribute("aria-current", /.+/);
+
+		await link("Work").click();
+		await expect(page).toHaveURL(/\/#work$/);
+		await expect(link("Work")).toHaveAttribute("aria-current", "location");
 
 		await link("About").click();
 		await expect(link("About")).toHaveAttribute("aria-current", "location");
 		await expect(link("Experience")).not.toHaveAttribute("aria-current", /.+/);
-
-		await link("Overview").click();
-		await expect(link("Overview")).toHaveAttribute("aria-current", "page");
 	});
 });
 
-test.describe("inside the work", () => {
-	test("desktop: rows select in place and the panel links out", async ({
-		page,
-		isMobile,
-	}) => {
-		test.skip(isMobile, "The product list is replaced by a select on phones.");
-		const list = page.getByRole("list", { name: "Selected projects" });
-		const detail = page.getByRole("region", { name: "Project details" });
+test.describe("my projects", () => {
+	test("cards link out and open details in a modal", async ({ page }) => {
+		const grid = page.getByRole("list", { name: "Selected projects" });
+		const mintie = grid.getByRole("listitem").filter({ hasText: "Mintie" });
 
-		// Mintie leads, with its sourced contribution.
-		await expect(detail.getByRole("heading", { name: "Mintie" })).toBeVisible();
+		// The card carries the product link; the detail is not on the page yet.
 		await expect(
-			detail.getByText(/Sole developer on the whole product/),
-		).toBeVisible();
-		await expect(
-			detail.getByRole("link", { name: "View Website" }),
+			mintie.getByRole("link", { name: "View Website" }),
 		).toHaveAttribute("href", "https://app.shopmintie.com/");
-
-		// Rows don't link off-site, and carry no numbering.
-		await expect(list.getByRole("link")).toHaveCount(0);
-		await expect(list).not.toContainText(/\b0\d\b/);
-
-		await page.getByRole("button", { name: "View RedThread" }).click();
 		await expect(
-			detail.getByRole("heading", { name: "RedThread" }),
+			page.getByText(/Sole developer on the whole product/),
+		).toBeHidden();
+
+		await mintie.click();
+		const dialog = page.getByRole("dialog", { name: "Mintie" });
+		await expect(dialog).toBeVisible();
+		await expect(
+			dialog.getByText(/Sole developer on the whole product/),
 		).toBeVisible();
+
+		await page.keyboard.press("Escape");
+		await expect(dialog).toBeHidden();
+
+		await page.getByRole("button", { name: "View RedThread details" }).click();
+		const redthread = page.getByRole("dialog", { name: "RedThread" });
 		await expect(
-			detail.getByRole("link", { name: "View in App Store" }),
+			redthread.getByRole("link", { name: "View in App Store" }),
 		).toHaveAttribute("href", /apps\.apple\.com/);
-		await expect(
-			page.getByRole("button", { name: "View RedThread" }),
-		).toHaveAttribute("aria-pressed", "true");
-	});
-
-	test("mobile: the chooser switches products", async ({ page, isMobile }) => {
-		test.skip(!isMobile, "Desktop uses the product list.");
-		const detail = page.getByRole("region", { name: "Project details" });
-		await page.getByLabel("Choose a project").selectOption("WeCollect");
-		await expect(
-			detail.getByRole("heading", { name: "WeCollect" }),
-		).toBeVisible();
-		await expect(
-			detail.getByRole("link", { name: "View Website" }),
-		).toHaveAttribute("href", "https://wecollect.com.au/");
+		await redthread.getByRole("button", { name: "Close" }).click();
+		await expect(redthread).toBeHidden();
 	});
 });
 
-test("experience opens roles and flags the current one", async ({ page }) => {
-	const current = page.locator(".career-entry").first();
-	await expect(current).toHaveAttribute("open", "");
-	await expect(current.getByText("Now")).toBeVisible();
+test("experience starts collapsed, opens roles and flags the current one", async ({
+	page,
+}) => {
+	const entries = page.locator(".career-entry");
+	await expect(page.locator(".career-entry[open]")).toHaveCount(0);
+	await expect(entries.first().getByText("Now")).toBeVisible();
 
 	const peoplewave = page.locator(".career-entry", { hasText: "Peoplewave" });
 	await expect(peoplewave).not.toHaveAttribute("open", "");
@@ -242,7 +234,6 @@ test("nav lists About before Experience, matching the page order", async ({
 }) => {
 	const nav = page.getByRole("navigation", { name: "Main navigation" });
 	await expect(nav.getByRole("link")).toHaveText([
-		"Overview",
 		"Work",
 		"About",
 		"Experience",
