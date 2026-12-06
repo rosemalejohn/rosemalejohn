@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
+import { BackToTop } from "./components/BackToTop";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import { RevealOnScroll, revealBootScript } from "./components/RevealOnScroll";
@@ -88,6 +89,7 @@ export default function RootLayout({
 						</main>
 						<Footer />
 					</div>
+					<BackToTop />
 				</Providers>
 
 				<RevealOnScroll />

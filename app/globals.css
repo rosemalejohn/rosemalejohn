@@ -825,6 +825,36 @@ html:has(.work-dialog[open]) {
 	padding-top: clamp(22px, 2.6vw, 30px);
 }
 
+/* ---------- Back to top ---------- */
+
+/* Quiet until hovered: a dim ring in the corner, not another call to action. */
+.back-to-top {
+	position: fixed;
+	z-index: 40;
+	right: max(16px, env(safe-area-inset-right));
+	bottom: max(16px, env(safe-area-inset-bottom));
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border: 1px solid var(--line-strong);
+	border-radius: 999px;
+	background: rgb(10 10 10 / 72%);
+	backdrop-filter: blur(8px);
+	color: var(--muted);
+	cursor: pointer;
+}
+.back-to-top[data-visible="false"] {
+	opacity: 0;
+	translate: 0 8px;
+	pointer-events: none;
+}
+.back-to-top:hover {
+	border-color: var(--muted);
+	color: var(--ink);
+}
+
 /* ---------- Project preview stage ---------- */
 
 /* The product's real UI on its own brand colour. Frames are anchored to the
@@ -2211,6 +2241,13 @@ html:has(.work-dialog[open]) {
 	.work-dialog[open] :is(.preview-screen-0, .preview-screen-2, .preview-phone) {
 		animation: preview-fan 520ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 	}
+	.back-to-top {
+		transition:
+			opacity 240ms ease-out,
+			translate 240ms ease-out,
+			border-color 160ms,
+			color 160ms;
+	}
 	/* Hover: the product graphics come forward and spread out. */
 	.work-card,
 	.preview-stage::before,
@@ -2398,6 +2435,9 @@ html:has(.work-dialog[open]) {
 	}
 	.toolkit-chips button:active {
 		transform: scale(0.96);
+	}
+	.back-to-top:hover {
+		translate: 0 -2px;
 	}
 	.work-dialog-close {
 		transition:
