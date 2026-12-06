@@ -197,7 +197,7 @@ export default function Home() {
 			>
 				<SectionHeading
 					id="experience-heading"
-					title="Experience, in context"
+					title="Experience"
 					description="Open a role to see what I worked on."
 					aside={<span className="section-note">2016 – present</span>}
 				/>
